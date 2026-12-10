@@ -4,7 +4,11 @@ name: Update Google Scholar numbers
 # The website reads scholar.json for the line under the name (citations, h-index,
 # i10-index, number of publications, month), the Cited by table and chart, and
 # each paper's "Cited by" count.
-# If Google Scholar blocks the request on a given day, the file is left as it was.
+#
+# Google Scholar refuses requests that come straight from GitHub's servers, so the
+# numbers are fetched through SerpApi (free plan: 250 searches a month; this uses
+# about 31). Its API key is kept in the repository secret SERPAPI_KEY.
+# If a day's request fails, scholar.json is left as it was.
 
 on:
   schedule:
@@ -18,75 +22,84 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Read the Google Scholar profile
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: |
           python3 - <<'PY'
-          import datetime, json, os, re, sys, time, urllib.request
+          import datetime, json, os, re, sys, time, urllib.parse, urllib.request
 
           USER = "xN_OKmcAAAAJ"
           # Scholar entries that are not counted as publications (MS thesis)
           NOT_COUNTED = {"kz9GbA2Ns4gC"}
-          HEADERS = {
-              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-              "Accept": "text/html,application/xhtml+xml",
-              "Accept-Language": "en-US,en;q=0.9",
-          }
-
-          def get(cstart):
-              url = f"https://scholar.google.com/citations?user={USER}&hl=en&cstart={cstart}&pagesize=100"
-              req = urllib.request.Request(url, headers=HEADERS)
-              return urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+          KEY = os.environ.get("SERPAPI_KEY", "").strip()
 
           def stop(msg):
               print(f"::warning::{msg} The website keeps the last saved numbers.")
               sys.exit(0)
 
-          def papers_in(text):
-              out = {}
-              for row in re.findall(r'<tr class="gsc_a_tr">(.*?)</tr>', text, re.S):
-                  m = re.search(r'citation_for_view=[\w-]+:([\w-]+)"', row)
-                  if not m:
-                      continue
-                  c = re.search(r'class="gsc_a_ac[^"]*">(\d*)</a>', row)
-                  out[m.group(1)] = int(c.group(1)) if c and c.group(1) else 0
-              return out
+          def num(x):
+              try:
+                  return int(str(x).replace(",", ""))
+              except (TypeError, ValueError):
+                  return 0
+
+          if not KEY:
+              stop("The SERPAPI_KEY secret is missing, so Google Scholar could not be read.")
+
+          def serpapi(start):
+              q = urllib.parse.urlencode({"engine": "google_scholar_author", "author_id": USER, "hl": "en",
+                                          "num": 100, "start": start, "api_key": KEY})
+              req = urllib.request.Request("https://serpapi.com/search.json?" + q,
+                                           headers={"User-Agent": "deepak229926.github.io updater"})
+              return json.load(urllib.request.urlopen(req, timeout=60))
 
           try:
-              page = get(0)
+              first = serpapi(0)
           except Exception as e:
-              stop(f"Google Scholar did not answer ({e}).")
+              stop(f"SerpApi did not answer ({e}).")
+          if first.get("error"):
+              stop(f"SerpApi said: {first['error']}")
 
-          stats = [int(x) for x in re.findall(r'<td class="gsc_rsb_std">(\d+)</td>', page)]
-          years = [int(y) for y in re.findall(r'<span class="gsc_g_t"[^>]*>(\d{4})</span>', page)]
-          bars = re.findall(r'class="gsc_g_a"[^>]*?z-index:(\d+)[^>]*><span class="gsc_g_al">(\d+)</span>', page)
-          papers = papers_in(page)
-          if len(stats) < 6 or not papers or not years:
-              stop("Google Scholar sent a page without the profile numbers (probably a robot check).")
+          table = (first.get("cited_by") or {}).get("table") or []
+          rows = []
+          since_year = None
+          for cell in table:
+              vals = next(iter(cell.values()), {}) if cell else {}
+              recent_key = next((k for k in vals if k != "all"), "")
+              m = re.search(r"(\d{4})", recent_key)
+              if m:
+                  since_year = int(m.group(1))
+              rows.append((num(vals.get("all")), num(vals.get(recent_key)) if recent_key else None))
+          graph = (first.get("cited_by") or {}).get("graph") or []
+          by_year = {str(num(g.get("year"))): num(g.get("citations")) for g in graph if g.get("year")}
+          if len(rows) < 3 or not rows[0][0] or not by_year:
+              stop("SerpApi sent a profile without the citation numbers.")
 
-          by_year = {str(y): 0 for y in years}
-          for z, v in bars:
-              i = len(years) - int(z)
-              if 0 <= i < len(years):
-                  by_year[str(years[i])] = int(v)
+          papers = {}
+          def add(articles):
+              for a in articles:
+                  cid = str(a.get("citation_id", ""))
+                  if ":" in cid:
+                      papers[cid.split(":", 1)[1]] = num((a.get("cited_by") or {}).get("value"))
 
-          cstart = 100
-          while len(papers) >= cstart and cstart < 1000:
-              time.sleep(5)
+          articles = first.get("articles") or []
+          add(articles)
+          start = 100
+          while len(articles) == 100 and start < 1000:
+              time.sleep(2)
               try:
-                  more = papers_in(get(cstart))
+                  articles = serpapi(start).get("articles") or []
               except Exception:
                   break
-              if not more:
-                  break
-              papers.update(more)
-              cstart += 100
+              add(articles)
+              start += 100
 
-          since = re.search(r'<th class="gsc_rsb_sth">Since (\d{4})</th>', page)
-          new = {"citations": stats[0], "h_index": stats[2], "i10_index": stats[4],
-                 "citations_recent": stats[1], "h_index_recent": stats[3], "i10_index_recent": stats[5],
-                 "recent_since": int(since.group(1)) if since else None,
+          new = {"citations": rows[0][0], "h_index": rows[1][0], "i10_index": rows[2][0],
+                 "citations_recent": rows[0][1], "h_index_recent": rows[1][1], "i10_index_recent": rows[2][1],
+                 "recent_since": since_year,
                  "publications": len([p for p in papers if p not in NOT_COUNTED]),
                  "by_year": by_year, "papers": papers}
 
@@ -95,7 +108,7 @@ jobs:
               with open("scholar.json") as f:
                   old = json.load(f)
           if old.get("citations") and new["citations"] < 0.8 * old["citations"]:
-              stop(f"New total ({new['citations']}) is far below the saved one ({old['citations']}); skipping in case the page was incomplete.")
+              stop(f"New total ({new['citations']}) is far below the saved one ({old['citations']}); skipping in case the answer was incomplete.")
           if {k: old.get(k) for k in new} == new:
               print("No change since the last update.")
               sys.exit(0)
