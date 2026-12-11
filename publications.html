@@ -146,7 +146,7 @@
   .phd .title { font-family: var(--serif); font-style: italic; font-size: 1.2rem; }
 
   section.block { padding: 3.25rem 0 3rem; }
-  #theses, #teaching, #service { background: var(--band); }
+  #publications, #teaching, #service { background: var(--band); }
   .two-col { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; }
   .two-col > h2 { position: sticky; top: 1.5rem; align-self: start; }
 
@@ -282,9 +282,29 @@
 </header>
 
 <main id="main">
+  <section class="block" id="theses" aria-labelledby="theses-h">
+    <div class="wrap two-col">
+      <h2 id="theses-h">Theses</h2>
+      <div>
+        <div class="thesis">
+          <span class="degree">MS Thesis, Department of Poultry Science, University of Georgia, USA, 2024</span>
+          <span class="tt">Effect of Chlorine Dioxide Treated Water on Prevalence and Concentration of <i>Salmonella</i> and <i>Campylobacter</i> in Broilers</span>
+          <p>Field trials on commercial broiler farms testing whether chlorine dioxide in drinking water lowers <i>Salmonella</i> and <i>Campylobacter</i> in the flock.</p>
+          <ul class="thesis-links"><li><a target="_blank" rel="noopener noreferrer" href="https://www.proquest.com/dissertations-theses/effect-chlorine-dioxide-treated-water-on/docview/3097693195/se-2">Full Thesis on ProQuest</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=%22Effect+of+Chlorine+Dioxide+Treated+Water+on+Prevalence+and+Concentration+of+Salmonella+and+Campylobacter+in+Broilers%22">Google Scholar</a></li></ul>
+        </div>
+        <div class="thesis">
+          <span class="degree">BVSc &amp; AH Thesis, Institute of Agriculture and Animal Science, Tribhuvan University, Nepal, 2020</span>
+          <span class="tt">Risk Factors Associated With Avian Influenza Subtype H9 Outbreaks in Poultry Farms of Central Lowland Nepal</span>
+          <p>A case control study of H9 avian influenza outbreaks on poultry farms, carried out during my internship at the National Avian Disease Investigation Laboratory, Chitwan.</p>
+          <p>Published as Subedi et al. (2022), <i>Infectious Disease Reports</i>, 14(4), 525–536, and featured on the cover of that issue.</p>
+          <ul class="thesis-links"><li><a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.3390/idr14040056">Open Access Paper</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.mdpi.com/2036-7449/14/4">Cover Story, Issue 14(4)</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=%22Risk+Factors+Associated+with+Avian+Influenza+Subtype+H9+Outbreaks+in+Poultry+Farms+of+Central+Lowland+Nepal%22">Google Scholar</a></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="block" id="publications" aria-labelledby="pubs-h">
     <div class="wrap two-col">
-      <h2 id="pubs-h">Publications</h2>
+      <h2 id="pubs-h">Peer-Reviewed Scientific Articles</h2>
       <div>
         <div class="cites-panel" id="cites-panel">
           <h3 class="cites-h">Cited by</h3>
@@ -317,26 +337,6 @@
         </div>
         <div id="pub-list"></div>
         <p class="note">* Corresponding author. Citation counts are from Google Scholar, <span id="gs-note-date">10 December 2026</span>. Some papers sit in more than one branch.</p>
-      </div>
-    </div>
-  </section>
-  <section class="block" id="theses" aria-labelledby="theses-h">
-    <div class="wrap two-col">
-      <h2 id="theses-h">Theses</h2>
-      <div>
-        <div class="thesis">
-          <span class="degree">MS Thesis, Department of Poultry Science, University of Georgia, 2024</span>
-          <span class="tt">Effect of Chlorine Dioxide Treated Water on Prevalence and Concentration of <i>Salmonella</i> and <i>Campylobacter</i> in Broilers</span>
-          <p>Field trials on commercial broiler farms testing whether chlorine dioxide in drinking water lowers <i>Salmonella</i> and <i>Campylobacter</i> in the flock.</p>
-          <ul class="thesis-links"><li><a target="_blank" rel="noopener noreferrer" href="https://www.proquest.com/dissertations-theses/effect-chlorine-dioxide-treated-water-on/docview/3097693195/se-2">Full Thesis on ProQuest</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=%22Effect+of+Chlorine+Dioxide+Treated+Water+on+Prevalence+and+Concentration+of+Salmonella+and+Campylobacter+in+Broilers%22">Google Scholar</a></li></ul>
-        </div>
-        <div class="thesis">
-          <span class="degree">BVSc &amp; AH Thesis, Institute of Agriculture and Animal Science, Tribhuvan University, 2020</span>
-          <span class="tt">Risk Factors Associated With Avian Influenza Subtype H9 Outbreaks in Poultry Farms of Central Lowland Nepal</span>
-          <p>A case control study of H9 avian influenza outbreaks on poultry farms, carried out during my internship at the National Avian Disease Investigation Laboratory, Chitwan.</p>
-          <p>Published as Subedi et al. (2022), <i>Infectious Disease Reports</i>, 14(4), 525–536, and featured on the cover of that issue.</p>
-          <ul class="thesis-links"><li><a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.3390/idr14040056">Open Access Paper</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.mdpi.com/2036-7449/14/4">Cover Story, Issue 14(4)</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=%22Risk+Factors+Associated+with+Avian+Influenza+Subtype+H9+Outbreaks+in+Poultry+Farms+of+Central+Lowland+Nepal%22">Google Scholar</a></li></ul>
-        </div>
       </div>
     </div>
   </section>
@@ -481,7 +481,7 @@ function render() {
   const cites = items.reduce((s, p) => s + (p.cites || 0), 0);
   const first = items.filter(p => p.first).length;
   const corr = items.filter(p => p.corr).length;
-  countEl.textContent = (theme === "all" ? items.length + " publications" : items.length + " in " + THEMES[theme]) +
+  countEl.textContent = (theme === "all" ? items.length + " articles" : items.length + " in " + THEMES[theme]) +
     ", " + first + " as first author, " + corr + " as corresponding author, " + cites.toLocaleString() + " citations";
   chips.forEach(c => c.setAttribute("aria-pressed", String(c.dataset.theme === theme)));
   sortBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sort === sort)));
