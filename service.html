@@ -227,6 +227,7 @@
   .dated .when { font-variant-numeric: tabular-nums; color: var(--eucalypt-deep); font-weight: 500; font-size: 1rem; padding-top: 0.1rem; }
   .dated .sub { color: var(--muted); display: block; font-size: 1rem; }
   @media (max-width: 760px) { .dated li { grid-template-columns: 1fr; gap: 0.1rem; } }
+  .postal { font-style: normal; color: var(--muted); line-height: 1.6; margin: 0 0 1.25rem; }
   .plain-list { list-style: none; margin: 0 0 1.5rem; padding: 0; }
   .plain-list li { padding: 0 0 0.9rem; max-width: 70ch; }
   .plain-list .code { font-variant-numeric: tabular-nums; font-weight: 700; margin-right: 0.4rem; }
@@ -318,7 +319,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <span>Deepak Subedi, Poultry Research Foundation, The University of Sydney</span>
-    <span>Last Updated December 2026</span>
+    <span>Last Updated <span id="last-updated" data-built="2026-12-11">11 December 2026</span></span>
   </div>
 </footer>
 
@@ -449,6 +450,23 @@ async function loadReviews() {
 }
 loadReviews();
 markExternal(document);
+/* "Last Updated" shows the newest of: when the page was built, and the last daily Google Scholar or ORCID update */
+(async function () {
+  const el = document.getElementById("last-updated");
+  if (!el || !/^https?:$/.test(location.protocol)) return;
+  let newest = el.dataset.built || "";
+  const base = "https://raw.githubusercontent.com/Deepak229926/Deepak229926.github.io/main/";
+  for (const f of ["scholar.json", "reviews.json"]) {
+    try {
+      const r = await fetch(base + f, { cache: "no-cache" });
+      if (!r.ok) continue;
+      const d = await r.json();
+      if (d && /^\d{4}-\d{2}-\d{2}$/.test(d.updated || "") && d.updated > newest) newest = d.updated;
+    } catch (e) {}
+  }
+  const when = new Date(newest + "T12:00:00");
+  if (!isNaN(when)) el.textContent = when.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+})();
 </script>
 </body>
 </html>

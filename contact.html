@@ -304,7 +304,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <span>Deepak Subedi, Poultry Research Foundation, The University of Sydney</span>
-    <span>Last Updated December 2026</span>
+    <span>Last Updated <span id="last-updated" data-built="2026-12-11">11 December 2026</span></span>
   </div>
 </footer>
 
@@ -320,6 +320,23 @@ document.addEventListener("click", e => {
 }, true);
 
 markExternal(document);
+/* "Last Updated" shows the newest of: when the page was built, and the last daily Google Scholar or ORCID update */
+(async function () {
+  const el = document.getElementById("last-updated");
+  if (!el || !/^https?:$/.test(location.protocol)) return;
+  let newest = el.dataset.built || "";
+  const base = "https://raw.githubusercontent.com/Deepak229926/Deepak229926.github.io/main/";
+  for (const f of ["scholar.json", "reviews.json"]) {
+    try {
+      const r = await fetch(base + f, { cache: "no-cache" });
+      if (!r.ok) continue;
+      const d = await r.json();
+      if (d && /^\d{4}-\d{2}-\d{2}$/.test(d.updated || "") && d.updated > newest) newest = d.updated;
+    } catch (e) {}
+  }
+  const when = new Date(newest + "T12:00:00");
+  if (!isNaN(when)) el.textContent = when.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+})();
 </script>
 </body>
 </html>

@@ -227,6 +227,7 @@
   .dated .when { font-variant-numeric: tabular-nums; color: var(--eucalypt-deep); font-weight: 500; font-size: 1rem; padding-top: 0.1rem; }
   .dated .sub { color: var(--muted); display: block; font-size: 1rem; }
   @media (max-width: 760px) { .dated li { grid-template-columns: 1fr; gap: 0.1rem; } }
+  .postal { font-style: normal; color: var(--muted); line-height: 1.6; margin: 0 0 1.25rem; }
   .plain-list { list-style: none; margin: 0 0 1.5rem; padding: 0; }
   .plain-list li { padding: 0 0 0.9rem; max-width: 70ch; }
   .plain-list .code { font-variant-numeric: tabular-nums; font-weight: 700; margin-right: 0.4rem; }
@@ -291,7 +292,7 @@
         </div>
         <div class="metrics">
           <strong id="m-cites">1,692</strong> citations, <strong>h-index <span id="m-h">20</span></strong>, <span style="white-space:nowrap">i10-index <span id="m-i10">34</span></span> across <strong id="m-pubs">68</strong> publications
-          <small id="m-date">Google Scholar, December 2026</small>
+          <small id="m-date">Google Scholar, 10 December 2026</small>
         </div>
         <ul class="links icons" aria-label="Profiles">
           <li><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=xN_OKmcAAAAJ&amp;hl=en"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAABIFBMVEUAAACgw/9ChfQ1asN2p/qewv84cdA9ffb///8/f7+qqv8A//9VVaqr0P+ixv8AAP81a8Y2bMc+g/RVVf9Dh/dDh/lom/KXu/+fwv8Af/8wZbYzZ7s0aME1a8ZGetFBhPNBhfR/f/8wZr81asNBhPRXk/d///+cvv+czf+fwv+/v/+hxf9Vqv+gw/8Af38zacE9f+0+g/FCgvF/v/+bvvyewv+ewf+kxf+myf+kyP+q//8AVaokSJEvX78tYr4kbdo8gvVCf+5Qg9mAr/+evvuewf8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABpECulAAAAYHRSTlMA/v7+/vr/CQEEAwED/rEBr9L/A6/S/xDQAhErUYz/UYwC/3V1/QI7CowETwPNAjYlLjkE3ju/HytxAwMHEIYHhy7//UdHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZsPqAAAB7klEQVR42qWVe1faQBDF706ySSAkWCgJtKigUrGAtr7tS/vw+38lxwQl7M7GnNN7+Ifs/Z29MzvZAIKWwGQX6KChQoTvKdj5iVYjezfE1wGRF7w7a0SMYuwTy2ONEZ++5V+iO6EXIHi7kCL+K+AFOx9qY3WXOCeqAF7gnaHfdfmnwBFtA6xDrkv2t3A/IRsIdn/IsUJ8GZAAcH8/CkTcL7spAFzIGB2jkH41vgmUhXTkbjoAo7/lMNQBW4WMRkZ8CSgGZXS6jj+hJoBXDooQ3wWsCzkfUEOgKMTsZi1Q9FfI3+uVwIFch9khdmeZz8poz2LG1ggRzfyNsj/CWbSqbeqRv61s78A67c6m8t7Mt/RK8Dx9NyZV8jPxEr8ysSF+F4X4voOw3onyvGW/n0mXAU/Uw8wB/KVfwnUzjXGptCh1iXhqvaNtPCqn/vGyqc84SbRs18kJL5uKMFQuQK142fLn2h1J5xYRYa7dO+i5AOR1gL1DjPnQHWk4Z4OhT3VFp7z8321t40o5+3QlHByiC0cmrYYXkXDdf8NCzqSTBS8KiqJraQutruNI/mLFN8om+MFNNJW/WW0cWwT/PZYq3hCJriBaJ3X+ZyJPC9/6p1Sa1/mfCSzSzQ7pAvV+bhXPwO1dutJ6ld7d8sSYDXoCTpcnAl9IWvIAAAAASUVORK5CYII=" alt="" width="20" height="20">Google Scholar</a></li>
@@ -384,7 +385,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <span>Deepak Subedi, Poultry Research Foundation, The University of Sydney</span>
-    <span>Last Updated December 2026</span>
+    <span>Last Updated <span id="last-updated" data-built="2026-12-11">11 December 2026</span></span>
   </div>
 </footer>
 
@@ -463,7 +464,10 @@ function applyScholar(d) {
   const when = new Date((d.updated || "") + "T12:00:00");
   if (!isNaN(when)) {
     const md = document.getElementById("m-date"), cn = document.getElementById("cites-note");
-    if (md) md.textContent = "Google Scholar, " + when.toLocaleDateString("en-AU", { month: "long", year: "numeric" });
+    const day = when.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+    if (md) md.textContent = "Google Scholar, " + day;
+    const nd = document.getElementById("gs-note-date");
+    if (nd) nd.textContent = day;
     if (cn) cn.innerHTML = 'Counts from <a href="' + SCHOLAR_URL + '" target="_blank" rel="noopener noreferrer">Google Scholar</a>. Updated ' +
       when.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" }) + '.';
   }
@@ -500,6 +504,23 @@ document.addEventListener("click", e => {
 }, true);
 
 markExternal(document);
+/* "Last Updated" shows the newest of: when the page was built, and the last daily Google Scholar or ORCID update */
+(async function () {
+  const el = document.getElementById("last-updated");
+  if (!el || !/^https?:$/.test(location.protocol)) return;
+  let newest = el.dataset.built || "";
+  const base = "https://raw.githubusercontent.com/Deepak229926/Deepak229926.github.io/main/";
+  for (const f of ["scholar.json", "reviews.json"]) {
+    try {
+      const r = await fetch(base + f, { cache: "no-cache" });
+      if (!r.ok) continue;
+      const d = await r.json();
+      if (d && /^\d{4}-\d{2}-\d{2}$/.test(d.updated || "") && d.updated > newest) newest = d.updated;
+    } catch (e) {}
+  }
+  const when = new Date(newest + "T12:00:00");
+  if (!isNaN(when)) el.textContent = when.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+})();
 </script>
 </body>
 </html>
