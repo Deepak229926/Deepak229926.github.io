@@ -146,8 +146,7 @@
   .phd .title { font-family: var(--serif); font-style: italic; font-size: 1.2rem; }
 
   section.block { padding: 3.25rem 0 3rem; }
-  #certifications, #publications, #teaching, #scholarships, #invited-talks, #service { background: var(--band); }
-  .role-line { font-weight: 600; margin: 0 0 1rem; }
+  #certifications, #publications, #industry-experience, #teaching-nepal, #scholarships, #invited-talks, #service { background: var(--band); }
   .two-col { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; }
   .two-col > h2 { position: sticky; top: 1.5rem; align-self: start; }
 
@@ -272,10 +271,10 @@
         <li><a href="./" aria-current="page">Home</a></li>
         <li><a href="research.html">Research</a></li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="experience.html">Research and Teaching Experience</a></li>
+        <li><a href="experience.html">Experience</a></li>
         <li><a href="awards.html">Awards and Scholarships</a></li>
         <li><a href="talks.html">Presentations and Talks</a></li>
-        <li><a href="service.html">Service and Membership</a></li>
+        <li><a href="service.html">Service and Leadership</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -391,14 +390,14 @@
 <footer class="site-foot">
   <div class="wrap">
     <span>Deepak Subedi, Poultry Research Foundation, The University of Sydney</span>
-    <span>Last Updated <span id="last-updated" data-built="2026-12-11">11 December 2026</span></span>
+    <span>Last Updated <span id="last-updated" data-built="2026-12-12">12 December 2026</span></span>
   </div>
 </footer>
 
 <script>
 /* links made for the old one page site, such as /#publications, open the right page */
 (function () {
-  const moved = {"research": "research.html", "theses": "publications.html", "publications": "publications.html", "experience": "experience.html", "teaching": "experience.html", "teaching-nepal": "experience.html", "awards": "awards.html", "scholarships": "awards.html", "talks": "talks.html", "invited-talks": "talks.html", "peer-review": "service.html", "service": "service.html", "memberships": "service.html", "contact": "contact.html"};
+  const moved = {"research": "research.html", "theses": "publications.html", "publications": "publications.html", "industry-articles": "publications.html", "experience": "experience.html", "industry-experience": "experience.html", "teaching": "experience.html", "teaching-nepal": "experience.html", "awards": "awards.html", "scholarships": "awards.html", "talks": "talks.html", "invited-talks": "talks.html", "peer-review": "service.html", "service": "service.html", "memberships": "service.html", "contact": "contact.html"};
   const id = location.hash.slice(1);
   if (moved[id]) location.replace(moved[id] + "#" + id);
 })();
