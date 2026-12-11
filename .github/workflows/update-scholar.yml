@@ -1,6 +1,7 @@
 name: Update Google Scholar numbers
 
-# Reads the Google Scholar profile once a day and saves the numbers in scholar.json.
+# Once a day: reads the Google Scholar profile and saves the numbers in scholar.json,
+# and reads the peer reviews on the ORCID record and saves them in reviews.json.
 # The website reads scholar.json for the line under the name (citations, h-index,
 # i10-index, number of publications, month), the Cited by table and chart, and
 # each paper's "Cited by" count.
@@ -8,7 +9,7 @@ name: Update Google Scholar numbers
 # Google Scholar refuses requests that come straight from GitHub's servers, so the
 # numbers are fetched through SerpApi (free plan: 250 searches a month; this uses
 # about 31). Its API key is kept in the repository secret SERPAPI_KEY.
-# If a day's request fails, scholar.json is left as it was.
+# ORCID needs no key. If a day's request fails, the file is left as it was.
 
 on:
   schedule:
@@ -119,11 +120,76 @@ jobs:
           print(f"Saved: {new['citations']} citations, h-index {new['h_index']}, i10-index {new['i10_index']}, {new['publications']} publications.")
           PY
 
-      - name: Save scholar.json if it changed
+      - name: Read the peer reviews on the ORCID record
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, sys, time, urllib.request
+
+          ORCID = "0000-0002-0677-7094"
+
+          def stop(msg):
+              print(f"::warning::{msg} The website keeps the last saved peer review list.")
+              sys.exit(0)
+
+          def get_json(url, accept="application/json"):
+              req = urllib.request.Request(url, headers={"Accept": accept, "User-Agent": "deepak229926.github.io updater"})
+              return json.load(urllib.request.urlopen(req, timeout=60))
+
+          try:
+              data = get_json(f"https://pub.orcid.org/v3.0/{ORCID}/peer-reviews")
+          except Exception as e:
+              stop(f"ORCID did not answer ({e}).")
+
+          counts = {}
+          for g in data.get("group") or []:
+              ids = ((g.get("external-ids") or {}).get("external-id") or [])
+              gid = ids[0].get("external-id-value") if ids else None
+              n = len(g.get("peer-review-group") or [])
+              if gid and n:
+                  counts[gid] = counts.get(gid, 0) + n
+          total = sum(counts.values())
+          if not total:
+              stop("ORCID sent a record without peer reviews.")
+
+          old = {}
+          if os.path.exists("reviews.json"):
+              with open("reviews.json") as f:
+                  old = json.load(f)
+          if old.get("total") and total < 0.8 * old["total"]:
+              stop(f"New total ({total}) is far below the saved one ({old['total']}); skipping in case the record was incomplete.")
+
+          # journal name and publisher from Crossref, looked up once per ISSN and then kept
+          known = old.get("journals") or {}
+          journals = {}
+          for gid, n in sorted(counts.items(), key=lambda x: -x[1]):
+              info = {"count": n}
+              prev = known.get(gid) or {}
+              if prev.get("title"):
+                  info["title"], info["publisher"] = prev.get("title"), prev.get("publisher")
+              elif gid.lower().startswith("issn:"):
+                  try:
+                      m = get_json("https://api.crossref.org/journals/" + gid.split(":", 1)[1])["message"]
+                      info["title"], info["publisher"] = m.get("title"), m.get("publisher")
+                  except Exception:
+                      info["title"], info["publisher"] = None, None
+                  time.sleep(1)
+              journals[gid] = info
+
+          new = {"total": total, "journals": journals}
+          if {k: old.get(k) for k in new} == new:
+              print("No change since the last update.")
+              sys.exit(0)
+          new["updated"] = datetime.date.today().isoformat()
+          with open("reviews.json", "w") as f:
+              json.dump(new, f, indent=1, ensure_ascii=False)
+          print(f"Saved: {total} reviews for {len(journals)} journal records.")
+          PY
+
+      - name: Save the files that changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add scholar.json 2>/dev/null || exit 0
+          for f in scholar.json reviews.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet && exit 0
-          git commit -m "Update Google Scholar numbers"
+          git commit -m "Update Google Scholar numbers and ORCID peer reviews"
           git push
