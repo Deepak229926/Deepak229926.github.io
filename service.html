@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Service | Deepak Subedi, PhD Candidate, MS, DVM</title>
+<title>Service and Membership | Deepak Subedi, PhD Candidate, MS, DVM</title>
 <meta name="description" content="Deepak Subedi, PhD candidate in poultry science at the Poultry Research Foundation, The University of Sydney. Research, publications, theses, teaching and contact.">
-<meta property="og:title" content="Service | Deepak Subedi">
+<meta property="og:title" content="Service and Membership | Deepak Subedi">
 <meta property="og:description" content="PhD candidate in poultry science, The University of Sydney.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,11 +39,11 @@
 
   .site-head { padding: 1.25rem 0; }
   .site-head .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
-  .site-head .home { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+  .site-head .home { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; color: var(--ink); text-decoration: none; }
   .site-head nav { width: 100%; overflow-x: auto; scrollbar-width: none; }
   .site-head nav::-webkit-scrollbar { display: none; }
-  .site-head nav ul { list-style: none; margin: 0; padding: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.35rem 0.95rem; white-space: nowrap; border-bottom: 1px solid var(--rule); }
-  .site-head nav a { color: var(--muted); text-decoration: none; font-size: 0.98rem; }
+  .site-head nav ul { list-style: none; margin: 0; padding: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; white-space: nowrap; border-bottom: 1px solid var(--rule); }
+  .site-head nav a { color: var(--muted); text-decoration: none; font-size: 1.07rem; }
   .site-head nav a:hover { color: var(--ink); text-decoration: underline; }
   .site-head nav a[aria-current="page"] { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--maize); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
 
@@ -52,7 +52,7 @@
   .hero-grid { display: grid; grid-template-columns: 1fr 340px; gap: 3rem; align-items: start; }
   .hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(3rem, 7.5vw, 5.4rem); line-height: 0.95; letter-spacing: -0.015em; margin: 0 0 1.2rem; }
   .hero h1 .creds { display: block; font-family: var(--sans); font-weight: 500; font-size: clamp(1.15rem, 2.2vw, 1.5rem); letter-spacing: 0; line-height: 1.3; color: var(--eucalypt); margin-top: 0.7rem; }
-  .site-head .home-creds { color: var(--muted); font-size: 0.95rem; font-family: var(--sans); }
+  .site-head .home-creds { color: var(--muted); font-size: 1.12rem; font-family: var(--sans); }
   .hero .role { font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.3; margin: 0 0 1.5rem; max-width: 34ch; }
   .hero .bio { max-width: var(--measure); margin: 0 0 1.25rem; }
   .hero .bio p { margin: 0 0 0.9rem; }
@@ -146,7 +146,7 @@
   .phd .title { font-family: var(--serif); font-style: italic; font-size: 1.2rem; }
 
   section.block { padding: 3.25rem 0 3rem; }
-  #theses, #teaching, #talks, #service { background: var(--band); }
+  #theses, #teaching, #service { background: var(--band); }
   .two-col { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; }
   .two-col > h2 { position: sticky; top: 1.5rem; align-self: start; }
 
@@ -254,6 +254,8 @@
     .tl > li { grid-template-columns: 52px 1fr; gap: 0.9rem; }
     .logo { width: 52px; height: 52px; }
     .site-head nav ul { gap: 0.45rem 1.1rem; flex-wrap: wrap; }
+    .site-head .home { font-size: 1.35rem; }
+    .site-head .home-creds { font-size: 1rem; }
   }
 </style>
 </head>
@@ -269,8 +271,9 @@
         <li><a href="research.html">Research</a></li>
         <li><a href="publications.html">Publications</a></li>
         <li><a href="experience.html">Experience</a></li>
-        <li><a href="awards.html">Awards and talks</a></li>
-        <li><a href="service.html" aria-current="page">Service</a></li>
+        <li><a href="awards.html">Scholarships and Awards</a></li>
+        <li><a href="talks.html">Presentations and Talks</a></li>
+        <li><a href="service.html" aria-current="page">Service and Membership</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -280,7 +283,7 @@
 <main id="main">
   <section class="block" id="peer-review" aria-labelledby="pr-h">
     <div class="wrap two-col">
-      <h2 id="pr-h">Peer review</h2>
+      <h2 id="pr-h">Peer Review</h2>
       <div>
         <p class="pr-lead"><strong id="pr-total">96</strong> verified reviews for <strong id="pr-journals">33</strong> journals, recorded on my <a target="_blank" rel="noopener noreferrer" href="https://orcid.org/0000-0002-0677-7094">ORCID record</a></p>
         <ol class="pr-list" id="pr-list"></ol>
@@ -289,7 +292,7 @@
   </section>
   <section class="block" id="service" aria-labelledby="serv-h">
     <div class="wrap two-col">
-      <h2 id="serv-h">Service and memberships</h2>
+      <h2 id="serv-h">Service and Membership</h2>
       <div>
         <h3 class="sub-h">Service</h3>
         <ul class="plain-list">

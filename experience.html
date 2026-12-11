@@ -39,11 +39,11 @@
 
   .site-head { padding: 1.25rem 0; }
   .site-head .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
-  .site-head .home { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+  .site-head .home { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; color: var(--ink); text-decoration: none; }
   .site-head nav { width: 100%; overflow-x: auto; scrollbar-width: none; }
   .site-head nav::-webkit-scrollbar { display: none; }
-  .site-head nav ul { list-style: none; margin: 0; padding: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.35rem 0.95rem; white-space: nowrap; border-bottom: 1px solid var(--rule); }
-  .site-head nav a { color: var(--muted); text-decoration: none; font-size: 0.98rem; }
+  .site-head nav ul { list-style: none; margin: 0; padding: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; white-space: nowrap; border-bottom: 1px solid var(--rule); }
+  .site-head nav a { color: var(--muted); text-decoration: none; font-size: 1.07rem; }
   .site-head nav a:hover { color: var(--ink); text-decoration: underline; }
   .site-head nav a[aria-current="page"] { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--maize); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
 
@@ -52,7 +52,7 @@
   .hero-grid { display: grid; grid-template-columns: 1fr 340px; gap: 3rem; align-items: start; }
   .hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(3rem, 7.5vw, 5.4rem); line-height: 0.95; letter-spacing: -0.015em; margin: 0 0 1.2rem; }
   .hero h1 .creds { display: block; font-family: var(--sans); font-weight: 500; font-size: clamp(1.15rem, 2.2vw, 1.5rem); letter-spacing: 0; line-height: 1.3; color: var(--eucalypt); margin-top: 0.7rem; }
-  .site-head .home-creds { color: var(--muted); font-size: 0.95rem; font-family: var(--sans); }
+  .site-head .home-creds { color: var(--muted); font-size: 1.12rem; font-family: var(--sans); }
   .hero .role { font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.3; margin: 0 0 1.5rem; max-width: 34ch; }
   .hero .bio { max-width: var(--measure); margin: 0 0 1.25rem; }
   .hero .bio p { margin: 0 0 0.9rem; }
@@ -146,7 +146,7 @@
   .phd .title { font-family: var(--serif); font-style: italic; font-size: 1.2rem; }
 
   section.block { padding: 3.25rem 0 3rem; }
-  #theses, #teaching, #talks, #service { background: var(--band); }
+  #theses, #teaching, #service { background: var(--band); }
   .two-col { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; }
   .two-col > h2 { position: sticky; top: 1.5rem; align-self: start; }
 
@@ -254,6 +254,8 @@
     .tl > li { grid-template-columns: 52px 1fr; gap: 0.9rem; }
     .logo { width: 52px; height: 52px; }
     .site-head nav ul { gap: 0.45rem 1.1rem; flex-wrap: wrap; }
+    .site-head .home { font-size: 1.35rem; }
+    .site-head .home-creds { font-size: 1rem; }
   }
 </style>
 </head>
@@ -269,8 +271,9 @@
         <li><a href="research.html">Research</a></li>
         <li><a href="publications.html">Publications</a></li>
         <li><a href="experience.html" aria-current="page">Experience</a></li>
-        <li><a href="awards.html">Awards and talks</a></li>
-        <li><a href="service.html">Service</a></li>
+        <li><a href="awards.html">Scholarships and Awards</a></li>
+        <li><a href="talks.html">Presentations and Talks</a></li>
+        <li><a href="service.html">Service and Membership</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -316,7 +319,7 @@
     <div class="wrap two-col">
       <h2 id="teach-h">Teaching</h2>
       <div>
-        <h3 class="sub-h">Casual tutor and demonstrator, The University of Sydney</h3>
+        <h3 class="sub-h">Casual Tutor and Demonstrator, The University of Sydney</h3>
         <ul class="plain-list">
           <li><span class="code">AVBS3001</span> Agents of Disease<span class="sub">Tutor bacteriology practical classes in a PC2 laboratory, guiding students through all aspects of bacteriological work, from biosafety and aseptic technique to culture, identification and the interpretation of results.</span></li>
           <li><span class="code">AVBS3888</span> Laboratory Disease Investigations<span class="sub">Tutor microbiology and food safety practical classes in a PC2 laboratory, supporting the full range of bacteriological work used in disease investigation and the interpretation of practical outcomes.</span></li>
@@ -324,7 +327,7 @@
           <li><span class="code">AVBS4020</span> One Health<span class="sub">Facilitate interactive workshops and group projects on the links between human, animal and environmental health, supporting students with epidemiology case studies and biosecurity risk assessments.</span></li>
           <li><span class="code">AVBS2006</span> Animal Farming Systems<span class="sub">Demonstrate the poultry farm practical, giving students hands on experience of poultry production, farm management and animal handling.</span></li>
         </ul>
-        <h3 class="sub-h">Earlier teaching in Nepal</h3>
+        <h3 class="sub-h">Earlier Teaching in Nepal</h3>
         <ul class="plain-list">
           <li>Lecturer, Diploma in Animal Science, Chure Higher Secondary School (TECS), Bardiya<span class="yr">2021</span><span class="sub">Taught poultry entrepreneurship, dairy technology, animal housing and pet animal management; designed lesson plans aligned with the CTEVT curriculum, assessed students and mentored small farm management projects.</span></li>
           <li>Instructor, veterinary and agriculture entrance preparation<span class="yr">2016 to 2018</span><span class="sub">Taught zoology to higher secondary students preparing for veterinary and agriculture entrance examinations.</span></li>
