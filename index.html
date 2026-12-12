@@ -30,8 +30,8 @@
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 1.125rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-  a { color: var(--eucalypt); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-  a:hover { color: var(--eucalypt-deep); text-decoration-thickness: 2px; }
+  a { color: var(--eucalypt); text-decoration: none; }
+  a:hover { color: var(--eucalypt-deep); }
   :focus-visible { outline: 3px solid var(--maize); outline-offset: 3px; border-radius: 2px; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
   .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .5rem 1rem; }
@@ -44,8 +44,8 @@
   .site-head nav::-webkit-scrollbar { display: none; }
   .site-head nav ul { list-style: none; margin: 0; padding: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; white-space: nowrap; border-bottom: 1px solid var(--rule); }
   .site-head nav a { color: var(--muted); text-decoration: none; font-size: 1.07rem; }
-  .site-head nav a:hover { color: var(--ink); text-decoration: underline; }
-  .site-head nav a[aria-current="page"] { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--maize); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+  .site-head nav a:hover { color: var(--ink); }
+  .site-head nav a[aria-current="page"] { color: var(--eucalypt-deep); font-weight: 700; }
 
   /* Hero */
   .hero { padding: 2.5rem 0 3rem; }
@@ -67,6 +67,11 @@
 
   .links.icons a { display: inline-flex; align-items: center; gap: 0.4rem; }
   .links.icons img { width: 20px; height: 20px; flex: none; }
+  #top .links { font-size: 0.9rem; column-gap: 0.75rem; }
+  #top .links.icons a { gap: 0.3rem; }
+  @media (min-width: 900px) { #top .links { flex-wrap: nowrap; white-space: nowrap; } }
+  p, li { text-wrap: pretty; }
+  .nw { white-space: nowrap; }
 
   /* Affiliation logos */
   .affiliations { padding: 1.6rem 0; margin: 0 0 0.5rem; background: var(--white); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -84,8 +89,8 @@
   .pr-list li { break-inside: avoid; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; padding: 0.3rem 0; border-bottom: 1px solid var(--rule-soft); font-size: 1rem; }
   .pr-list a.pr-j { display: inline-flex; align-items: center; gap: 0.5rem; }
   .pr-list a.pr-j img { width: 18px; height: 18px; flex: none; border-radius: 3px; }
-  a.journal { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--muted); }
-  a.journal:hover { color: var(--eucalypt-deep); border-bottom-style: solid; }
+  a.journal { color: var(--eucalypt); text-decoration: none; }
+  a.journal:hover { color: var(--eucalypt-deep); }
   .pr-list .n { font-variant-numeric: tabular-nums; text-align: right; font-weight: 700; }
   @media (max-width: 760px) { .pr-list { columns: 1; } }
 
@@ -96,7 +101,7 @@
   .featured li { border-top: 3px solid var(--eucalypt); padding-top: 0.9rem; }
   .featured .kind { font-size: 0.95rem; color: var(--muted); display: block; margin-bottom: 0.2rem; }
   .featured a.big { font-family: var(--serif); font-size: 1.3rem; line-height: 1.3; font-weight: 500; color: var(--ink); text-decoration: none; }
-  .featured a.big:hover { color: var(--eucalypt-deep); text-decoration: underline; }
+  .featured a.big:hover { color: var(--eucalypt-deep); }
   .featured p { margin: 0.4rem 0 0; font-size: 1.02rem; max-width: 52ch; }
 
   /* Research chain */
@@ -175,21 +180,21 @@
   .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; margin: 0 0 1.5rem; }
   .pub-count { color: var(--muted); font-size: 0.98rem; margin: 0; }
   .sort { font-size: 0.98rem; color: var(--muted); }
-  .sort button { font: inherit; background: none; border: 0; padding: 0.1rem 0.2rem; color: var(--eucalypt); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+  .sort button { font: inherit; background: none; border: 0; padding: 0.1rem 0.2rem; color: var(--eucalypt); text-decoration: none; cursor: pointer; }
   .sort button[aria-pressed="true"] { color: var(--ink); text-decoration: none; font-weight: 700; cursor: default; }
   .year { font-family: var(--serif); font-weight: 700; font-size: 1.4rem; color: var(--eucalypt); margin: 2rem 0 0.75rem; }
   .pubs { list-style: none; margin: 0; padding: 0; }
   .pub { margin: 0 0 1.5rem; max-width: 76ch; }
   .pub .t { font-family: var(--serif); font-size: 1.16rem; line-height: 1.35; font-weight: 500; display: block; margin-bottom: 0.2rem; }
   .pub .t a { color: var(--ink); text-decoration: none; }
-  .pub .t a:hover { color: var(--eucalypt-deep); text-decoration: underline; }
+  .pub .t a:hover { color: var(--eucalypt-deep); }
   .pub .a { font-size: 0.98rem; color: var(--muted); display: block; }
   .pub .a strong { color: var(--ink); font-weight: 700; white-space: nowrap; }
   .pub .meta { font-size: 0.98rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; margin-top: 0.15rem; }
   .pub .meta em { font-style: italic; }
   .pub .cited { color: var(--eucalypt-deep); font-weight: 500; }
-  a.cited { text-decoration: none; border-bottom: 1px dotted var(--eucalypt); }
-  a.cited:hover { border-bottom-style: solid; }
+  a.cited { text-decoration: none; }
+  a.cited:hover { color: var(--eucalypt-deep); }
   .pub .tag { font-size: 0.85rem; color: var(--muted); }
   .jicon { width: 16px; height: 16px; vertical-align: -3px; margin-right: 0.35rem; border-radius: 3px; }
   .cite-btn { font: inherit; font-size: 0.92rem; background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 0.05rem 0.55rem; color: var(--eucalypt-deep); cursor: pointer; }
@@ -218,9 +223,8 @@
   .tl .when { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.95rem; display: block; }
   .tl h3 { font-family: var(--serif); font-weight: 500; font-size: 1.22rem; margin: 0.05rem 0 0.1rem; line-height: 1.3; }
   .tl p { margin: 0; max-width: 64ch; font-size: 1.02rem; }
-  .tl .where { color: var(--muted); }
-  .tl .sup { margin: 0.15rem 0 0.35rem; font-size: 0.95rem; font-style: italic; color: var(--muted); }
-  .tl .sup a { font-style: normal; }
+  .tl .where { color: var(--muted); max-width: none; }
+  .tl .sup { margin: 0.15rem 0 0.35rem; font-size: 0.95rem; color: var(--muted); }
   .tl .duties { list-style: disc; margin: 0.35rem 0 0; padding-left: 1.15rem; max-width: 64ch; font-size: 1.02rem; }
   .tl .duties li { margin: 0 0 0.3rem; padding-left: 0.15rem; }
   .tl .duties li::marker { color: var(--eucalypt); }
@@ -291,7 +295,7 @@
       <div>
         <h1>Deepak Subedi<span class="creds">PhD Candidate, MS, DVM</span></h1>
         <div class="bio">
-          <p>I am a PhD candidate in poultry science at the Poultry Research Foundation, The University of Sydney. My research focuses on sustainable feeding strategies for broiler chickens, including reduced crude protein diets with the addition of non-bound amino acids and locally grown protein sources such as field pea, faba bean and canola meal. I study how these diets affect growth performance, nutrient digestibility and energy utilisation, and how they influence gut health and the microbiota of broiler chickens.</p>
+          <p>I am a PhD candidate in poultry science at the Poultry Research Foundation, The University of Sydney. My research focuses on sustainable feeding strategies for broiler chickens, including reduced crude protein diets with the addition of <span class="nw">non-bound</span> amino acids and locally grown protein sources such as field pea, faba bean and canola meal. I study how these diets affect growth performance, nutrient digestibility and energy utilisation, and how they influence gut health and the microbiota of broiler chickens.</p>
           <p>Before moving to Sydney, Australia, I worked for two years as a poultry veterinarian with commercial farms across Nepal, completed an MS in Poultry Science at the University of Georgia (Athens, Georgia, USA) on <i>Salmonella</i> and <i>Campylobacter</i> control in broilers, and spent a year as an ORISE Research Fellow at USDA ARS (Wyndmoor, Pennsylvania, USA) studying how <i>Listeria monocytogenes</i>, <i>Escherichia coli</i> O157:H7 and <i>Salmonella enterica</i> survive on fresh-cut produce.</p>
         </div>
         <div class="metrics">
