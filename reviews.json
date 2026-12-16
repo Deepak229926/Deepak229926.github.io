@@ -1,5 +1,5 @@
 {
- "total": 96,
+ "total": 97,
  "journals": {
   "issn:0032-5791": {
    "count": 15,
@@ -21,6 +21,11 @@
    "title": "Veterinary Sciences",
    "publisher": "MDPI AG"
   },
+  "issn:0362-028X": {
+   "count": 4,
+   "title": "Journal of Food Protection",
+   "publisher": "Elsevier"
+  },
   "issn:2079-6382": {
    "count": 4,
    "title": "Antibiotics",
@@ -29,11 +34,6 @@
   "issn:2772-3682": {
    "count": 4,
    "title": "The Lancet Regional Health - Southeast Asia",
-   "publisher": "Elsevier"
-  },
-  "issn:0362-028X": {
-   "count": 3,
-   "title": "Journal of Food Protection",
    "publisher": "Elsevier"
   },
   "issn:2674-1164": {
@@ -121,14 +121,14 @@
    "title": "Public Health in Practice",
    "publisher": "Elsevier"
   },
-  "issn:1939-5582": {
-   "count": 1,
-   "title": "Ecological Applications",
-   "publisher": "Wiley (John Wiley & Sons)"
-  },
   "issn:2769-2450": {
    "count": 1,
    "title": "Public Health Challenges",
+   "publisher": "Wiley (John Wiley & Sons)"
+  },
+  "issn:1939-5582": {
+   "count": 1,
+   "title": "Ecological Applications",
    "publisher": "Wiley (John Wiley & Sons)"
   },
   "issn:1753-5131": {
@@ -161,16 +161,16 @@
    "title": "Frontiers in Veterinary Science",
    "publisher": "Frontiers Media SA"
   },
-  "issn:2049-0801": {
-   "count": 1,
-   "title": "Annals of Medicine and Surgery",
-   "publisher": "Ovid Technologies (Wolters Kluwer) - Lippincott Williams & Wilkins"
-  },
   "issn:1178-6973": {
    "count": 1,
    "title": "Infection and Drug Resistance",
    "publisher": "Dove Medical Press"
+  },
+  "issn:2049-0801": {
+   "count": 1,
+   "title": "Annals of Medicine and Surgery",
+   "publisher": "Ovid Technologies (Wolters Kluwer) - Lippincott Williams & Wilkins"
   }
  },
- "updated": "2026-12-11"
+ "updated": "2026-12-16"
 }
