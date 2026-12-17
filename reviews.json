@@ -1,5 +1,5 @@
 {
- "total": 97,
+ "total": 98,
  "journals": {
   "issn:0032-5791": {
    "count": 15,
@@ -16,15 +16,15 @@
    "title": "Veterinary Medicine and Science",
    "publisher": "Wiley (John Wiley & Sons)"
   },
+  "issn:0362-028X": {
+   "count": 5,
+   "title": "Journal of Food Protection",
+   "publisher": "Elsevier"
+  },
   "issn:2306-7381": {
    "count": 4,
    "title": "Veterinary Sciences",
    "publisher": "MDPI AG"
-  },
-  "issn:0362-028X": {
-   "count": 4,
-   "title": "Journal of Food Protection",
-   "publisher": "Elsevier"
   },
   "issn:2079-6382": {
    "count": 4,
@@ -41,25 +41,20 @@
    "title": "Poultry",
    "publisher": "MDPI AG"
   },
-  "issn:1999-4915": {
-   "count": 3,
-   "title": "Viruses",
-   "publisher": "MDPI AG"
-  },
   "issn:2949-8244": {
    "count": 3,
    "title": "Food and Humanity",
    "publisher": "Elsevier"
   },
+  "issn:1999-4915": {
+   "count": 3,
+   "title": "Viruses",
+   "publisher": "MDPI AG"
+  },
   "issn:1873-1716": {
    "count": 3,
    "title": null,
    "publisher": null
-  },
-  "issn:2076-393X": {
-   "count": 2,
-   "title": "Vaccines",
-   "publisher": "MDPI AG"
   },
   "issn:2666-8335": {
    "count": 2,
@@ -71,24 +66,29 @@
    "title": "Preventive Veterinary Medicine",
    "publisher": "Elsevier"
   },
-  "issn:2352-7714": {
+  "issn:2076-393X": {
    "count": 2,
-   "title": "One Health",
-   "publisher": "Elsevier"
+   "title": "Vaccines",
+   "publisher": "MDPI AG"
   },
   "issn:2515-1363": {
    "count": 2,
    "title": "Therapeutic Advances in Vaccines and Immunotherapy",
    "publisher": "SAGE Publications"
   },
-  "issn:2813-0545": {
+  "issn:2352-7714": {
    "count": 2,
-   "title": "Anatomia",
-   "publisher": "MDPI AG"
+   "title": "One Health",
+   "publisher": "Elsevier"
   },
   "issn:2414-6366": {
    "count": 2,
    "title": "Tropical Medicine and Infectious Disease",
+   "publisher": "MDPI AG"
+  },
+  "issn:2813-0545": {
+   "count": 2,
+   "title": "Anatomia",
    "publisher": "MDPI AG"
   },
   "issn:2813-0227": {
@@ -106,6 +106,11 @@
    "title": "PLOS One",
    "publisher": "Public Library of Science"
   },
+  "issn:2666-5352": {
+   "count": 1,
+   "title": "Public Health in Practice",
+   "publisher": "Elsevier"
+  },
   "issn:2049-9957": {
    "count": 1,
    "title": "Infectious Diseases of Poverty",
@@ -116,35 +121,30 @@
    "title": "Applied Food Research",
    "publisher": "Elsevier"
   },
-  "issn:2666-5352": {
-   "count": 1,
-   "title": "Public Health in Practice",
-   "publisher": "Elsevier"
-  },
-  "issn:2769-2450": {
-   "count": 1,
-   "title": "Public Health Challenges",
-   "publisher": "Wiley (John Wiley & Sons)"
-  },
   "issn:1939-5582": {
    "count": 1,
    "title": "Ecological Applications",
    "publisher": "Wiley (John Wiley & Sons)"
   },
-  "issn:1753-5131": {
+  "issn:0264-410X": {
    "count": 1,
-   "title": "Reviews in Aquaculture",
-   "publisher": "Wiley (Blackwell Publishing)"
+   "title": "Vaccine",
+   "publisher": "Elsevier"
   },
   "issn:0147-9571": {
    "count": 1,
    "title": "Comparative Immunology Microbiology and Infectious Diseases",
    "publisher": "Elsevier"
   },
-  "issn:0264-410X": {
+  "issn:1753-5131": {
    "count": 1,
-   "title": "Vaccine",
-   "publisher": "Elsevier"
+   "title": "Reviews in Aquaculture",
+   "publisher": "Wiley (Blackwell Publishing)"
+  },
+  "issn:2769-2450": {
+   "count": 1,
+   "title": "Public Health Challenges",
+   "publisher": "Wiley (John Wiley & Sons)"
   },
   "issn:2767-3375": {
    "count": 1,
@@ -172,5 +172,5 @@
    "publisher": "Ovid Technologies (Wolters Kluwer) - Lippincott Williams & Wilkins"
   }
  },
- "updated": "2026-12-16"
+ "updated": "2026-12-17"
 }
