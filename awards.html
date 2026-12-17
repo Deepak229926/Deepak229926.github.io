@@ -458,6 +458,18 @@
     .dated li { grid-template-columns: 1fr; }
     .phd > .phd-emblem { width: min(100%, 360px); margin: 0 auto 1.25rem; }
   }
+
+  /* Owner's request, 18 December 2026: every heading in the site's red, and text links with a thin underline
+     (replaces the earlier no-underline rule). The top menu, picture links and outlined buttons stay plain. */
+  h1, h2, h3, h4, .page-title h1, .tl h3, .stage h3, .umbrella h3, .phd h3, .year, .sub-h, .cites-h, .sdg-h, .phd-pub-h {
+    color: var(--eucalypt) !important; }
+  main a[href], .card a[href], .site-foot a[href] {
+    text-decoration-line: underline !important; text-decoration-thickness: 1px !important;
+    text-underline-offset: 0.2em; text-decoration-color: currentColor; }
+  main .cite-btn { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  main a.pic, main a.chip, main a.btn, main .thesis-links a, main .share a, main a.share-link, .card a.avatar-link {
+    text-decoration-line: none !important; }
+  main a[href]:hover, .card a[href]:hover { text-decoration-thickness: 1px !important; }
 </style>
 </head>
 <body>
