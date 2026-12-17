@@ -408,6 +408,23 @@
   .site-foot { margin-top: 3.5rem; padding: 2.75rem 1.5rem; background: var(--grey-bar); border-top: 0; color: var(--ink); font-size: 1rem; text-align: center; }
   .site-foot p { margin: 0; max-width: none; }
 
+  /* Heading sizes a step smaller (owner's request, 17 December 2026: text looked too large) */
+  .site-head .home { font-size: 1.25rem; }
+  .card-name { font-size: 1.45rem; }
+  .page-title h1 { font-size: 2.6rem; margin-bottom: 1.5rem; }
+  h2 { font-size: 1.65rem; }
+  .sub-h { font-size: 1.25rem; }
+  .lead, .research .section-intro { font-size: 1.1rem; }
+  .featured a.big { font-size: 1.1rem; }
+  .tl h3 { font-size: 1.1rem; }
+  .dated li > div { font-size: 1.02rem; }
+  .year { font-size: 1.2rem; }
+  .pub .t, .pub-like .t, .thesis .tt, .phd .phd-pub .t { font-size: 1.2rem; }
+  .stage .word { font-size: clamp(1.8rem, 2.8vw, 2.4rem); }
+  .stage h3 { font-size: 1.08rem; }
+  .phd h3 { font-size: 1.4rem; }
+  .sdg-h { font-size: 1.3rem; }
+
   @media (max-width: 1260px) {
     .site-head .head-in { flex-direction: column; align-items: flex-start; justify-content: center; padding: 0.6rem 1.25rem 0.4rem; }
     .site-head nav ul { justify-content: flex-start; }
@@ -434,9 +451,10 @@
     .is-home .card-links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; }
     main { padding-top: 1.75rem; }
     .is-home main { padding-top: 1.25rem; }
-    .page-title h1 { font-size: 2.4rem; margin-bottom: 1.25rem; }
-    h2 { font-size: 1.7rem; }
-    .lead, .research .section-intro { font-size: 1.1rem; }
+    .page-title h1 { font-size: 2.05rem; margin-bottom: 1.1rem; }
+    h2 { font-size: 1.45rem; }
+    .lead, .research .section-intro { font-size: 1.05rem; }
+    .pub .t, .pub-like .t, .thesis .tt, .phd .phd-pub .t { font-size: 1.1rem; }
     .dated li { grid-template-columns: 1fr; }
     .phd > .phd-emblem { width: min(100%, 360px); margin: 0 auto 1.25rem; }
   }
@@ -641,11 +659,22 @@ markExternal(document);
     catch (e) { say("Press Ctrl+C (Cmd+C on a Mac) to copy", 6000); showField(); }
   });
 })();
-/* Every link opens in a new tab, the top menu too (owner's request) */
+/* Links (owner's request, 17 December 2026, revised the same evening): the menu, the site name and every other
+   link to a page of this site open in the same tab; outside websites and files (CV PDF) open in a new tab */
 (function () {
-  const keep = a => a.classList.contains("skip") || a.hasAttribute("data-mail")
-    || /^(mailto:|tel:|#|javascript:)/i.test(a.getAttribute("href") || "");
-  const mark = a => { if (!keep(a)) { a.target = "_blank"; a.rel = "noopener noreferrer"; } };
+  const SITE = /^(www\.)?deepak229926\.github\.io$/i;
+  const skip = a => a.hasAttribute("data-mail") || /^(mailto:|tel:|#|javascript:)/i.test(a.getAttribute("href") || "");
+  const ownPage = a => {
+    let u;
+    try { u = new URL(a.getAttribute("href"), location.href); } catch (e) { return false; }
+    const same = u.host === location.host || SITE.test(u.hostname);
+    return same && !/\.(pdf|png|jpe?g|json|zip)$/i.test(u.pathname);
+  };
+  const mark = a => {
+    if (skip(a)) return;
+    if (ownPage(a)) { a.removeAttribute("target"); }
+    else { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+  };
   document.querySelectorAll("a[href]").forEach(mark);
   document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[href]"); if (a) mark(a); }, true);
 })();
