@@ -1,9 +1,9 @@
 {
- "citations": 1714,
- "h_index": 20,
+ "citations": 1719,
+ "h_index": 21,
  "i10_index": 36,
- "citations_recent": 1688,
- "h_index_recent": 20,
+ "citations_recent": 1693,
+ "h_index_recent": 21,
  "i10_index_recent": 36,
  "recent_since": 2021,
  "publications": 68,
@@ -13,12 +13,12 @@
   "2022": 107,
   "2023": 163,
   "2024": 184,
-  "2025": 481,
-  "2026": 676
+  "2025": 482,
+  "2026": 680
  },
  "papers": {
-  "oNZyr7d5Mn4C": 420,
-  "1qzjygNMrQYC": 109,
+  "oNZyr7d5Mn4C": 422,
+  "1qzjygNMrQYC": 110,
   "VL0QpB8kHFEC": 104,
   "p2g8aNsByqUC": 90,
   "CHSYGLWDkRkC": 78,
@@ -36,13 +36,13 @@
   "ULOm3_A8WrAC": 25,
   "SeFeTyx0c_EC": 24,
   "QIV2ME_5wuYC": 23,
+  "LjlpjdlvIbIC": 21,
   "3s1wT3WcHBgC": 21,
-  "LjlpjdlvIbIC": 20,
   "t6usbXjVLHcC": 20,
   "TQgYirikUcIC": 16,
   "dhFuZR0502QC": 16,
+  "XD-gHx7UXLsC": 14,
   "geHnlv5EZngC": 14,
-  "XD-gHx7UXLsC": 13,
   "e5wmG9Sq2KIC": 13,
   "Mojj43d5GZwC": 12,
   "R3hNpaxXUhUC": 12,
@@ -87,5 +87,5 @@
   "qUcmZB5y_30C": 0,
   "Zph67rFs4hoC": 0
  },
- "updated": "2026-12-19"
+ "updated": "2026-12-20"
 }
