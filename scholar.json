@@ -1,8 +1,8 @@
 {
- "citations": 1723,
+ "citations": 1726,
  "h_index": 21,
  "i10_index": 36,
- "citations_recent": 1698,
+ "citations_recent": 1700,
  "h_index_recent": 21,
  "i10_index_recent": 36,
  "recent_since": 2021,
@@ -14,10 +14,10 @@
   "2023": 163,
   "2024": 183,
   "2025": 481,
-  "2026": 686
+  "2026": 688
  },
  "papers": {
-  "oNZyr7d5Mn4C": 424,
+  "oNZyr7d5Mn4C": 426,
   "1qzjygNMrQYC": 110,
   "VL0QpB8kHFEC": 104,
   "p2g8aNsByqUC": 90,
@@ -36,7 +36,7 @@
   "ULOm3_A8WrAC": 25,
   "SeFeTyx0c_EC": 24,
   "QIV2ME_5wuYC": 23,
-  "LjlpjdlvIbIC": 21,
+  "LjlpjdlvIbIC": 22,
   "3s1wT3WcHBgC": 21,
   "t6usbXjVLHcC": 20,
   "TQgYirikUcIC": 16,
@@ -87,5 +87,5 @@
   "qUcmZB5y_30C": 0,
   "Zph67rFs4hoC": 0
  },
- "updated": "2026-12-22"
+ "updated": "2026-12-23"
 }
