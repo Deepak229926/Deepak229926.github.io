@@ -1,8 +1,8 @@
 {
- "citations": 1730,
+ "citations": 1737,
  "h_index": 21,
  "i10_index": 36,
- "citations_recent": 1705,
+ "citations_recent": 1712,
  "h_index_recent": 21,
  "i10_index_recent": 36,
  "recent_since": 2021,
@@ -11,29 +11,29 @@
   "2020": 11,
   "2021": 57,
   "2022": 107,
-  "2023": 163,
+  "2023": 164,
   "2024": 183,
   "2025": 482,
-  "2026": 691
+  "2026": 697
  },
  "papers": {
-  "oNZyr7d5Mn4C": 426,
+  "oNZyr7d5Mn4C": 427,
   "1qzjygNMrQYC": 110,
-  "VL0QpB8kHFEC": 104,
+  "VL0QpB8kHFEC": 105,
   "p2g8aNsByqUC": 90,
-  "CHSYGLWDkRkC": 78,
+  "CHSYGLWDkRkC": 79,
   "_xSYboBqXhAC": 77,
   "7T2F9Uy0os0C": 71,
+  "8AbLer7MMksC": 55,
   "qxL8FJ1GzNcC": 55,
-  "8AbLer7MMksC": 54,
   "kNdYIx-mwKoC": 43,
   "738O_yMBCRsC": 40,
   "9ZlFYXVOiuMC": 36,
   "KxtntwgDAa4C": 32,
+  "XiSMed-E-HIC": 29,
   "xtRiw3GOFMkC": 28,
-  "XiSMed-E-HIC": 27,
   "_kc_bZDykSQC": 26,
-  "ULOm3_A8WrAC": 25,
+  "ULOm3_A8WrAC": 26,
   "SeFeTyx0c_EC": 24,
   "QIV2ME_5wuYC": 23,
   "LjlpjdlvIbIC": 22,
@@ -87,5 +87,5 @@
   "qUcmZB5y_30C": 0,
   "Zph67rFs4hoC": 0
  },
- "updated": "2026-12-24"
+ "updated": "2026-12-25"
 }
