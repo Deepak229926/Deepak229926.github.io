@@ -517,6 +517,38 @@
     text-decoration-line: none !important; }
   main a[href]:hover, .card a[href]:hover { text-decoration-thickness: 1px !important; }
 </style>
+<script>
+/* Daily numbers (scholar.json, reviews.json). Read from this website first, because some phones and mobile
+   networks can't reach raw.githubusercontent.com, and also from GitHub; the newest answer is shown.
+   Numbers are read again when a page left open on a phone comes back to the screen. */
+(function () {
+  var RAW = "https://raw.githubusercontent.com/Deepak229926/Deepak229926.github.io/main/", jobs = [], last = 0;
+  function read(url, done) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(url + "?t=" + Date.now(), ctl ? { cache: "no-store", signal: ctl.signal } : { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { clearTimeout(timer); if (d) done(d); })
+      .catch(function () { clearTimeout(timer); });
+  }
+  function run(job) {
+    [job.file, RAW + job.file].forEach(function (url) {
+      read(url, function (d) {
+        var day = String(d.updated || "");
+        if (day > job.newest) { job.newest = day; job.show(d); }
+      });
+    });
+  }
+  window.siteData = function (file, show) {
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
+    var job = { file: file, show: show, newest: "" };
+    jobs.push(job); last = Date.now(); run(job);
+  };
+  function again() { if (Date.now() - last > 600000) { last = Date.now(); jobs.forEach(run); } }
+  window.addEventListener("pageshow", function (e) { if (e.persisted) again(); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) again(); });
+})();
+</script>
 </head>
 <body class="is-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -568,8 +600,8 @@
           <p>Before moving to Sydney, Australia, I worked for two years as a poultry veterinarian with commercial farms across Nepal, completed an MS in Poultry Science at the University of Georgia (Athens, Georgia, USA) on <i>Salmonella</i> and <i>Campylobacter</i> control in broilers, and spent a year as an ORISE Research Fellow at USDA ARS (Wyndmoor, Pennsylvania, USA) studying how <i>Listeria monocytogenes</i>, <i>Escherichia coli</i> O157:H7 and <i>Salmonella enterica</i> survive on fresh-cut produce.</p>
         </div>
         <div class="metrics">
-          <strong id="m-cites">1,709</strong> citations, <strong>h-index <span id="m-h">20</span></strong>, <span style="white-space:nowrap">i10-index <span id="m-i10">35</span></span> across <strong id="m-pubs">68</strong> publications
-          <small id="m-date">Google Scholar, 17 December 2026</small>
+          <strong id="m-cites">1,742</strong> citations, <strong>h-index <span id="m-h">21</span></strong>, <span style="white-space:nowrap">i10-index <span id="m-i10">37</span></span> across <strong id="m-pubs">69</strong> publications
+          <small id="m-date">Google Scholar, 27 December 2026</small>
         </div>
       </div>
     </div>
@@ -657,7 +689,7 @@
 </div>
 
 <footer class="site-foot">
-  <p>&copy; <span id="copy-year">2026</span> Deepak Subedi &nbsp;&middot;&nbsp; Last Updated <span id="last-updated" data-built="2026-12-17">17 December 2026</span></p>
+  <p>&copy; <span id="copy-year">2026</span> Deepak Subedi &nbsp;&middot;&nbsp; Last Updated <span id="last-updated" data-built="2026-12-27">27 December 2026</span></p>
 </footer>
 
 <script>
@@ -672,12 +704,11 @@ function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").
    A GitHub Action (.github/workflows/update-scholar.yml) reads the Scholar profile every day and saves
    scholar.json in the repository. If the page can't read it, the numbers below stay. */
 const SCHOLAR_URL = "https://scholar.google.com/citations?user=xN_OKmcAAAAJ&hl=en";
-const SCHOLAR_JSON = "https://raw.githubusercontent.com/Deepak229926/Deepak229926.github.io/main/scholar.json";
 const SCHOLAR_FALLBACK = {
-  updated: "2026-12-17", citations: 1709, h_index: 20, i10_index: 35, publications: 68,
-  citations_recent: 1683, h_index_recent: 20, i10_index_recent: 35, recent_since: 2021,
-  by_year: { 2020: 11, 2021: 57, 2022: 107, 2023: 163, 2024: 183, 2025: 481, 2026: 672 },
-  papers: {"oNZyr7d5Mn4C":420,"1qzjygNMrQYC":109,"VL0QpB8kHFEC":104,"p2g8aNsByqUC":90,"CHSYGLWDkRkC":78,"_xSYboBqXhAC":77,"7T2F9Uy0os0C":68,"qxL8FJ1GzNcC":55,"8AbLer7MMksC":54,"kNdYIx-mwKoC":43,"738O_yMBCRsC":40,"9ZlFYXVOiuMC":35,"KxtntwgDAa4C":32,"xtRiw3GOFMkC":28,"XiSMed-E-HIC":27,"_kc_bZDykSQC":26,"ULOm3_A8WrAC":25,"SeFeTyx0c_EC":24,"QIV2ME_5wuYC":23,"LjlpjdlvIbIC":20,"t6usbXjVLHcC":20,"3s1wT3WcHBgC":20,"TQgYirikUcIC":16,"dhFuZR0502QC":16,"geHnlv5EZngC":14,"XD-gHx7UXLsC":13,"e5wmG9Sq2KIC":13,"Mojj43d5GZwC":12,"R3hNpaxXUhUC":12,"_FxGoFyzp5QC":12,"2KloaMYe4IUC":11,"_Qo2XoVZTnwC":11,"7PzlFSSx8tAC":11,"evX43VCCuoAC":10,"u9iWguZQMMsC":10,"_Re3VWB3Y0AC":9,"ldfaerwXgEUC":9,"eQOLeE2rZwMC":9,"yB1At4FlUx8C":8,"mVmsd5A6BfQC":7,"KlAtU1dfN6UC":7,"kzcrU_BdoSEC":6,"j3f4tGmQtD8C":6,"qjMakFHDy7sC":6,"tOudhMTPpwUC":5,"UxriW0iASnsC":5,"D03iK_w7-QYC":5,"Fu2w8maKXqMC":5,"BUYA1_V_uYcC":4,"HoB7MX3m0LUC":4,"HDshCWvjkbEC":4,"Y0pCki6q_DkC":4,"Tiz5es2fbqcC":3,"D_sINldO8mEC":3,"L8Ckcad2t8MC":3,"roLk4NBRz8UC":3,"LkGwnXOMwfcC":3,"k8Z6L05lTy4C":2,"ipzZ9siozwsC":2,"eflP2zaiRacC":2,"r0BpntZqJG4C":2,"p__nRnzSRKYC":1,"WZBGuue-350C":1,"0KyAp5RtaNEC":1,"4TOpqqG69KYC":1,"EkHepimYqZsC":0,"kz9GbA2Ns4gC":0,"qUcmZB5y_30C":0,"Zph67rFs4hoC":0}
+  updated: "2026-12-27", citations: 1742, h_index: 21, i10_index: 37, publications: 69,
+  citations_recent: 1716, h_index_recent: 21, i10_index_recent: 36, recent_since: 2021,
+  by_year: { 2020: 11, 2021: 57, 2022: 107, 2023: 164, 2024: 184, 2025: 481, 2026: 700 },
+  papers: {"oNZyr7d5Mn4C":428,"1qzjygNMrQYC":111,"VL0QpB8kHFEC":105,"p2g8aNsByqUC":91,"CHSYGLWDkRkC":79,"_xSYboBqXhAC":77,"7T2F9Uy0os0C":72,"qxL8FJ1GzNcC":56,"8AbLer7MMksC":55,"kNdYIx-mwKoC":43,"738O_yMBCRsC":40,"9ZlFYXVOiuMC":36,"KxtntwgDAa4C":32,"XiSMed-E-HIC":29,"xtRiw3GOFMkC":28,"_kc_bZDykSQC":26,"ULOm3_A8WrAC":26,"SeFeTyx0c_EC":24,"QIV2ME_5wuYC":23,"LjlpjdlvIbIC":22,"3s1wT3WcHBgC":21,"t6usbXjVLHcC":20,"TQgYirikUcIC":16,"dhFuZR0502QC":16,"geHnlv5EZngC":14,"XD-gHx7UXLsC":13,"e5wmG9Sq2KIC":13,"Mojj43d5GZwC":12,"R3hNpaxXUhUC":12,"_FxGoFyzp5QC":12,"_Re3VWB3Y0AC":11,"evX43VCCuoAC":11,"2KloaMYe4IUC":11,"_Qo2XoVZTnwC":11,"7PzlFSSx8tAC":11,"u9iWguZQMMsC":10,"eQOLeE2rZwMC":10,"ldfaerwXgEUC":9,"yB1At4FlUx8C":8,"kzcrU_BdoSEC":7,"mVmsd5A6BfQC":7,"KlAtU1dfN6UC":7,"j3f4tGmQtD8C":6,"qjMakFHDy7sC":6,"BUYA1_V_uYcC":5,"tOudhMTPpwUC":5,"UxriW0iASnsC":5,"D03iK_w7-QYC":5,"Fu2w8maKXqMC":5,"Y0pCki6q_DkC":5,"HoB7MX3m0LUC":4,"HDshCWvjkbEC":4,"Tiz5es2fbqcC":3,"D_sINldO8mEC":3,"L8Ckcad2t8MC":3,"roLk4NBRz8UC":3,"LkGwnXOMwfcC":3,"k8Z6L05lTy4C":2,"ipzZ9siozwsC":2,"eflP2zaiRacC":2,"r0BpntZqJG4C":2,"p__nRnzSRKYC":1,"WZBGuue-350C":1,"0KyAp5RtaNEC":1,"4TOpqqG69KYC":1,"-FonjvnnhkoC":0,"EkHepimYqZsC":0,"kz9GbA2Ns4gC":0,"qUcmZB5y_30C":0,"Zph67rFs4hoC":0}
 };
 function drawChart(byYear, total) {
   const years = Object.keys(byYear).map(Number).sort((a, b) => a - b);
@@ -754,15 +785,9 @@ function applyScholar(d) {
     if (changed) render();
   }
 }
-async function loadScholar() {
+function loadScholar() {
   applyScholar(SCHOLAR_FALLBACK);
-  if (!/^https?:$/.test(location.protocol)) return;
-  try {
-    const r = await fetch(SCHOLAR_JSON, { cache: "no-cache" });
-    if (!r.ok) return;
-    const d = await r.json();
-    if (d && d.citations > 0) applyScholar(d);
-  } catch (e) {}
+  siteData("scholar.json", d => { if (d.citations > 0) applyScholar(d); });
 }
 loadScholar();
 
@@ -777,21 +802,17 @@ document.addEventListener("click", e => {
 
 markExternal(document);
 /* "Last Updated" shows the newest of: when the page was built, and the last daily Google Scholar or ORCID update */
-(async function () {
+(function () {
   const el = document.getElementById("last-updated");
-  if (!el || !/^https?:$/.test(location.protocol)) return;
+  if (!el) return;
   let newest = el.dataset.built || "";
-  const base = "https://raw.githubusercontent.com/Deepak229926/Deepak229926.github.io/main/";
-  for (const f of ["scholar.json", "reviews.json"]) {
-    try {
-      const r = await fetch(base + f, { cache: "no-cache" });
-      if (!r.ok) continue;
-      const d = await r.json();
-      if (d && /^\d{4}-\d{2}-\d{2}$/.test(d.updated || "") && d.updated > newest) newest = d.updated;
-    } catch (e) {}
-  }
-  const when = new Date(newest + "T12:00:00");
-  if (!isNaN(when)) el.textContent = when.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+  const show = d => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.updated || "") || d.updated <= newest) return;
+    newest = d.updated;
+    el.textContent = new Date(newest + "T12:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+  };
+  siteData("scholar.json", show);
+  siteData("reviews.json", show);
 })();
 
 /* Menu button on phones */

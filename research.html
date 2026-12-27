@@ -554,6 +554,38 @@
     text-decoration-line: none !important; }
   main a[href]:hover, .card a[href]:hover { text-decoration-thickness: 1px !important; }
 </style>
+<script>
+/* Daily numbers (scholar.json, reviews.json). Read from this website first, because some phones and mobile
+   networks can't reach raw.githubusercontent.com, and also from GitHub; the newest answer is shown.
+   Numbers are read again when a page left open on a phone comes back to the screen. */
+(function () {
+  var RAW = "https://raw.githubusercontent.com/Deepak229926/Deepak229926.github.io/main/", jobs = [], last = 0;
+  function read(url, done) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(url + "?t=" + Date.now(), ctl ? { cache: "no-store", signal: ctl.signal } : { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { clearTimeout(timer); if (d) done(d); })
+      .catch(function () { clearTimeout(timer); });
+  }
+  function run(job) {
+    [job.file, RAW + job.file].forEach(function (url) {
+      read(url, function (d) {
+        var day = String(d.updated || "");
+        if (day > job.newest) { job.newest = day; job.show(d); }
+      });
+    });
+  }
+  window.siteData = function (file, show) {
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
+    var job = { file: file, show: show, newest: "" };
+    jobs.push(job); last = Date.now(); run(job);
+  };
+  function again() { if (Date.now() - last > 600000) { last = Date.now(); jobs.forEach(run); } }
+  window.addEventListener("pageshow", function (e) { if (e.persisted) again(); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) again(); });
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -614,7 +646,7 @@
           <div class="word" aria-hidden="true">Animal</div>
           <h3>Animal Health</h3>
           <p>Epidemiology, pathogenesis and control of infectious and production diseases in poultry and livestock, including outbreak risk factors, diagnostics, biosecurity and vaccination.</p>
-          <a class="chip" href="publications.html?branch=animal"><span data-count="animal">27</span> Papers</a>
+          <a class="chip" href="publications.html?branch=animal"><span data-count="animal">28</span> Papers</a>
         </li>
         <li class="stage">
           <div class="stage-art"><svg style="width:min(100%,230px)" viewBox="0 0 230 104" aria-hidden="true" focusable="false"><use href="#ic-bottle" x="2" y="6" width="48" height="96"/><use href="#ic-carcass" x="57" y="29" width="70" height="70"/><use href="#ic-cabbage" x="132" y="46" width="60" height="54"/><use href="#ic-carrot" x="188" y="18" width="40" height="76" transform="rotate(20 208 56)"/><path d="M4 101 H226" stroke="#D8CFC4" stroke-width="2.5" stroke-linecap="round"/></svg></div>
@@ -649,7 +681,7 @@
         </div>
         <div class="phd-pubs">
           <p class="phd-pub-h">Published From My PhD</p>
-          <div class="pub-like pub phd-pub"><a class="pic" href="https://doi.org/10.1016/j.psj.2026.107442" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 160 90" aria-hidden="true" focusable="false"><rect width="160" height="90" fill="#F3EAD9"/><ellipse cx="24.0" cy="79.4" rx="15.8" ry="1.5" fill="#2E2622" opacity=".11"/><use href="#ic-feed" x="2" y="58" width="44" height="22"/><ellipse cx="64.0" cy="77.4" rx="25.8" ry="2.5" fill="#2E2622" opacity=".11"/><use href="#ic-broiler" x="28" y="8" width="72" height="70"/><use href="#ic-cperf" x="100" y="2" width="56" height="31"/><use href="#ic-footpad" x="98" y="40" width="32" height="32"/><use href="#ic-eimeria" x="128" y="44" width="30" height="23"/></svg></a><div class="body"><span class="t"><a href="https://doi.org/10.1016/j.psj.2026.107442">Effects of Reduced Crude Protein Diets on Footpad Dermatitis, Necrotic Enteritis, and Coccidiosis in Broiler Chickens</a></span><span class="a"><strong>Deepak Subedi</strong>, Milan Kandel, Jose A. Quinteros, Sonia Y. Liu, Wendy I. Muir</span><span class="j"><a class="journal" href="https://www.sciencedirect.com/journal/poultry-science"><img class="jicon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABv0lEQVRYhcWXu07DMBSGPzeFChZEyp0NHgAhdiQkJCJkiYUBNjbExhPwDogHQOIZjOSdgQWxIgZYAMHARaBSQZvUDKQC6rYJUZP8k+Nz4vPFPj6xxcquJE8Vco2eBYCuqyntq+VO9qL1wqeaCS01fN7DduA58i0hwx6wDYhYADhcAWAAJ+wzoH2VLHzbsN0AYB9wMbgIXAzDCFxgLBnBPwG8otxt56h9ZVr8Ir4NdE1NUOC+m0+qSej1ywcMz7kBhLrIF0B0B2iXhL3WCYb53AC8ojwCjjrZU1sCXVdl3VALUX7p5YBghwZn+QF0WfdsAIgHkDgJWyujpcg6+a3czwOJZyDqX6B9dQXMRI2TZhKex3FLcwlyBjAcEDAb5ZZaKfb6ZQWoNJ91Ta1S4JgA1yvJl2Z/drugwDpQ/R08MwBdVX0Y1jDc2FxZqMRSeK686xmAFmogtnODzbB122qKlYR6SBV5aun0mdO+uuSRN29aBhbcByM4TGJYRLARG0DX1SFQRjAClIFRnhi2qAynOMB4hztD804h/rwTYwYEW/ZoPZKwk9AG+CkedZr7OKDhDcrXNJjsi0lJXqcRqJO+AI4Pd61G+uUTAAAAAElFTkSuQmCC" alt="" width="16" height="16"><em>Poultry Science</em></a>, 2026<span class="dot" aria-hidden="true">·</span><a class="cited" data-gs="M7yex6snE4oC" href="https://scholar.google.com/scholar?q=%22Effects%20of%20Reduced%20Crude%20Protein%20Diets%20on%20Footpad%20Dermatitis%2C%20Necrotic%20Enteritis%2C%20and%20Coccidiosis%20in%20Broiler%20Chickens%22">Cited by 1</a><span class="dot" aria-hidden="true">·</span><button type="button" class="cite-btn" aria-expanded="false">Cite</button></span><template class="cite-tpl">Subedi, D., Kandel, M., Quinteros, J. A., Liu, S. Y., &amp; Muir, W. I. (2026). Effects of reduced crude protein diets on footpad dermatitis, necrotic enteritis, and coccidiosis in broiler chickens. <i>Poultry Science</i>, <i>105</i>(11), 107442. https://doi.org/10.1016/j.psj.2026.107442</template></div></div>
+          <div class="pub-like pub phd-pub"><a class="pic" href="https://doi.org/10.1016/j.psj.2026.107442" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 160 90" aria-hidden="true" focusable="false"><rect width="160" height="90" fill="#F3EAD9"/><ellipse cx="24.0" cy="79.4" rx="15.8" ry="1.5" fill="#2E2622" opacity=".11"/><use href="#ic-feed" x="2" y="58" width="44" height="22"/><ellipse cx="64.0" cy="77.4" rx="25.8" ry="2.5" fill="#2E2622" opacity=".11"/><use href="#ic-broiler" x="28" y="8" width="72" height="70"/><use href="#ic-cperf" x="100" y="2" width="56" height="31"/><use href="#ic-footpad" x="98" y="40" width="32" height="32"/><use href="#ic-eimeria" x="128" y="44" width="30" height="23"/></svg></a><div class="body"><span class="t"><a href="https://doi.org/10.1016/j.psj.2026.107442">Effects of Reduced Crude Protein Diets on Footpad Dermatitis, Necrotic Enteritis, and Coccidiosis in Broiler Chickens</a></span><span class="a"><strong>Deepak Subedi</strong>, Milan Kandel, Jose A. Quinteros, Sonia Y. Liu, Wendy I. Muir</span><span class="j"><a class="journal" href="https://www.sciencedirect.com/journal/poultry-science"><img class="jicon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABv0lEQVRYhcWXu07DMBSGPzeFChZEyp0NHgAhdiQkJCJkiYUBNjbExhPwDogHQOIZjOSdgQWxIgZYAMHARaBSQZvUDKQC6rYJUZP8k+Nz4vPFPj6xxcquJE8Vco2eBYCuqyntq+VO9qL1wqeaCS01fN7DduA58i0hwx6wDYhYADhcAWAAJ+wzoH2VLHzbsN0AYB9wMbgIXAzDCFxgLBnBPwG8otxt56h9ZVr8Ir4NdE1NUOC+m0+qSej1ywcMz7kBhLrIF0B0B2iXhL3WCYb53AC8ojwCjjrZU1sCXVdl3VALUX7p5YBghwZn+QF0WfdsAIgHkDgJWyujpcg6+a3czwOJZyDqX6B9dQXMRI2TZhKex3FLcwlyBjAcEDAb5ZZaKfb6ZQWoNJ91Ta1S4JgA1yvJl2Z/drugwDpQ/R08MwBdVX0Y1jDc2FxZqMRSeK686xmAFmogtnODzbB122qKlYR6SBV5aun0mdO+uuSRN29aBhbcByM4TGJYRLARG0DX1SFQRjAClIFRnhi2qAynOMB4hztD804h/rwTYwYEW/ZoPZKwk9AG+CkedZr7OKDhDcrXNJjsi0lJXqcRqJO+AI4Pd61G+uUTAAAAAElFTkSuQmCC" alt="" width="16" height="16"><em>Poultry Science</em></a>, 2026<span class="dot" aria-hidden="true">·</span><a class="cited" data-gs="WZBGuue-350C M7yex6snE4oC" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=xN_OKmcAAAAJ&amp;sortby=pubdate&amp;citation_for_view=xN_OKmcAAAAJ:WZBGuue-350C">Cited by 1</a><span class="dot" aria-hidden="true">·</span><button type="button" class="cite-btn" aria-expanded="false">Cite</button></span><template class="cite-tpl">Subedi, D., Kandel, M., Quinteros, J. A., Liu, S. Y., &amp; Muir, W. I. (2026). Effects of reduced crude protein diets on footpad dermatitis, necrotic enteritis, and coccidiosis in broiler chickens. <i>Poultry Science</i>, <i>105</i>(11), 107442. https://doi.org/10.1016/j.psj.2026.107442</template></div></div>
         </div>
       </div>
 
@@ -668,7 +700,7 @@
 </div>
 
 <footer class="site-foot">
-  <p>&copy; <span id="copy-year">2026</span> Deepak Subedi &nbsp;&middot;&nbsp; Last Updated <span id="last-updated" data-built="2026-12-17">17 December 2026</span></p>
+  <p>&copy; <span id="copy-year">2026</span> Deepak Subedi &nbsp;&middot;&nbsp; Last Updated <span id="last-updated" data-built="2026-12-27">27 December 2026</span></p>
 </footer>
 
 <script>
@@ -684,21 +716,17 @@ document.addEventListener("click", e => {
 
 markExternal(document);
 /* "Last Updated" shows the newest of: when the page was built, and the last daily Google Scholar or ORCID update */
-(async function () {
+(function () {
   const el = document.getElementById("last-updated");
-  if (!el || !/^https?:$/.test(location.protocol)) return;
+  if (!el) return;
   let newest = el.dataset.built || "";
-  const base = "https://raw.githubusercontent.com/Deepak229926/Deepak229926.github.io/main/";
-  for (const f of ["scholar.json", "reviews.json"]) {
-    try {
-      const r = await fetch(base + f, { cache: "no-cache" });
-      if (!r.ok) continue;
-      const d = await r.json();
-      if (d && /^\d{4}-\d{2}-\d{2}$/.test(d.updated || "") && d.updated > newest) newest = d.updated;
-    } catch (e) {}
-  }
-  const when = new Date(newest + "T12:00:00");
-  if (!isNaN(when)) el.textContent = when.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+  const show = d => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.updated || "") || d.updated <= newest) return;
+    newest = d.updated;
+    el.textContent = new Date(newest + "T12:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+  };
+  siteData("scholar.json", show);
+  siteData("reviews.json", show);
 })();
 </script>
 <script>
@@ -733,10 +761,7 @@ markExternal(document);
       btn.setAttribute("aria-expanded", "true");
     });
   });
-  if (!/^https?:$/.test(location.protocol)) return;
-  fetch("https://raw.githubusercontent.com/Deepak229926/Deepak229926.github.io/main/scholar.json", { cache: "no-store" })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
+  siteData("scholar.json", function (d) {
       if (!d || !d.papers) return;
       document.querySelectorAll(".phd-pub a.cited[data-gs]").forEach(function (a) {
         var n = 0;
@@ -747,8 +772,7 @@ markExternal(document);
           if (a.previousElementSibling) a.previousElementSibling.hidden = false;
         }
       });
-    })
-    .catch(function () {});
+  });
 })();
 
 /* Menu button on phones */

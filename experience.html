@@ -471,6 +471,38 @@
     text-decoration-line: none !important; }
   main a[href]:hover, .card a[href]:hover { text-decoration-thickness: 1px !important; }
 </style>
+<script>
+/* Daily numbers (scholar.json, reviews.json). Read from this website first, because some phones and mobile
+   networks can't reach raw.githubusercontent.com, and also from GitHub; the newest answer is shown.
+   Numbers are read again when a page left open on a phone comes back to the screen. */
+(function () {
+  var RAW = "https://raw.githubusercontent.com/Deepak229926/Deepak229926.github.io/main/", jobs = [], last = 0;
+  function read(url, done) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(url + "?t=" + Date.now(), ctl ? { cache: "no-store", signal: ctl.signal } : { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { clearTimeout(timer); if (d) done(d); })
+      .catch(function () { clearTimeout(timer); });
+  }
+  function run(job) {
+    [job.file, RAW + job.file].forEach(function (url) {
+      read(url, function (d) {
+        var day = String(d.updated || "");
+        if (day > job.newest) { job.newest = day; job.show(d); }
+      });
+    });
+  }
+  window.siteData = function (file, show) {
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
+    var job = { file: file, show: show, newest: "" };
+    jobs.push(job); last = Date.now(); run(job);
+  };
+  function again() { if (Date.now() - last > 600000) { last = Date.now(); jobs.forEach(run); } }
+  window.addEventListener("pageshow", function (e) { if (e.persisted) again(); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) again(); });
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -590,7 +622,7 @@
 </div>
 
 <footer class="site-foot">
-  <p>&copy; <span id="copy-year">2026</span> Deepak Subedi &nbsp;&middot;&nbsp; Last Updated <span id="last-updated" data-built="2026-12-17">17 December 2026</span></p>
+  <p>&copy; <span id="copy-year">2026</span> Deepak Subedi &nbsp;&middot;&nbsp; Last Updated <span id="last-updated" data-built="2026-12-27">27 December 2026</span></p>
 </footer>
 
 <script>
@@ -606,21 +638,17 @@ document.addEventListener("click", e => {
 
 markExternal(document);
 /* "Last Updated" shows the newest of: when the page was built, and the last daily Google Scholar or ORCID update */
-(async function () {
+(function () {
   const el = document.getElementById("last-updated");
-  if (!el || !/^https?:$/.test(location.protocol)) return;
+  if (!el) return;
   let newest = el.dataset.built || "";
-  const base = "https://raw.githubusercontent.com/Deepak229926/Deepak229926.github.io/main/";
-  for (const f of ["scholar.json", "reviews.json"]) {
-    try {
-      const r = await fetch(base + f, { cache: "no-cache" });
-      if (!r.ok) continue;
-      const d = await r.json();
-      if (d && /^\d{4}-\d{2}-\d{2}$/.test(d.updated || "") && d.updated > newest) newest = d.updated;
-    } catch (e) {}
-  }
-  const when = new Date(newest + "T12:00:00");
-  if (!isNaN(when)) el.textContent = when.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+  const show = d => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.updated || "") || d.updated <= newest) return;
+    newest = d.updated;
+    el.textContent = new Date(newest + "T12:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+  };
+  siteData("scholar.json", show);
+  siteData("reviews.json", show);
 })();
 
 /* Menu button on phones */
