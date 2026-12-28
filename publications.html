@@ -510,7 +510,7 @@
   @media (min-width: 641px) { .pub-like > .pic { margin-top: 7px; } .pub > .pic { margin-top: 4px; } }
   /* the online book: the cover alone, upright, without a frame */
   #book .pub-like > .pic { width: 190px; aspect-ratio: auto; height: auto; background: none; border: 0; border-radius: 0; overflow: visible; }
-  #book .pub-like > .pic img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; border: 0; border-radius: 2px; box-shadow: 0 2px 8px rgba(0,0,0,.28); }
+  #book .pub-like > .pic img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; background: none; border: 0; border-radius: 0; box-shadow: none; }
 </style>
 <script>
 /* Daily numbers (scholar.json, reviews.json). Read from this website first, because some phones and mobile
@@ -613,7 +613,7 @@
       <h2 id="book-h">Online Book</h2>
       <div>
         <ol class="pubs">
-          <li class="pub-like"><a class="pic" href="broiler-chicken-nutrition/" tabindex="-1" aria-hidden="true"><img src="broiler-chicken-nutrition/book-cover.jpg" width="600" height="900" alt=""></a><div class="body"><span class="when">December 2026</span><span class="t"><a href="broiler-chicken-nutrition/">Broiler Chicken Nutrition: A Reference Book</a></span><span class="sub">Seven chapters on how broilers digest and use their feed: the digestive tract, metabolism, protein sources, amino acids, energy and digestibility, with figures and worked examples.</span></div></li>
+          <li class="pub-like"><a class="pic" target="_blank" rel="noopener" href="broiler-chicken-nutrition/" tabindex="-1" aria-hidden="true"><img src="broiler-chicken-nutrition/cover-front.jpg" width="600" height="900" alt=""></a><div class="body"><span class="when">December 2026</span><span class="t"><a target="_blank" rel="noopener" href="broiler-chicken-nutrition/">Broiler Chicken Nutrition: A Reference Book</a></span><span class="sub">Seven chapters on how broilers digest and use their feed: the digestive tract, metabolism, protein sources, amino acids, energy and digestibility, with figures and worked examples.</span></div></li>
         </ol>
       </div>
     </div>
@@ -1016,7 +1016,8 @@ markExternal(document);
   };
   const mark = a => {
     if (skip(a)) return;
-    if (ownPage(a)) { a.removeAttribute("target"); }
+    if (a.closest("#book")) { a.target = "_blank"; a.rel = "noopener"; }
+    else if (ownPage(a)) { a.removeAttribute("target"); }
     else { a.target = "_blank"; a.rel = "noopener noreferrer"; }
   };
   document.querySelectorAll("a[href]").forEach(mark);
