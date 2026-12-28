@@ -476,6 +476,12 @@
   .award-pic > div { flex: 1; min-width: 0; }
   .award-pic .sub { margin-top: 0.3rem; }
   @media (max-width: 760px) { .plain-list li.award-pic { flex-direction: column; gap: 0.6rem; } .award-pic img { flex: none; width: 220px; } .award-pic.cover img { width: 120px; margin-right: 0; } }
+  /* Owner's request, 28 December 2026: red dots on these lists, like the Experience page */
+  #awards .plain-list, #scholarships .plain-list, #service .plain-list, #session-chairing .plain-list, #memberships .plain-list { list-style: disc; padding-left: 1.15rem; }
+  #awards .plain-list li, #scholarships .plain-list li, #service .plain-list li, #session-chairing .plain-list li, #memberships .plain-list li { padding-left: 0.15rem; }
+  .plain-list li::marker { color: var(--eucalypt); }
+  .plain-list li.award-pic { position: relative; }
+  .plain-list li.award-pic::before { content: ""; position: absolute; left: -1.2rem; top: 0.6rem; width: 6px; height: 6px; border-radius: 50%; background: var(--eucalypt); }
 </style>
 <script>
 /* Daily numbers (scholar.json, reviews.json). Read from this website first, because some phones and mobile

@@ -470,6 +470,10 @@
   main a.pic, main a.chip, main a.btn, main .thesis-links a, main .share a, main a.share-link, .card a.avatar-link {
     text-decoration-line: none !important; }
   main a[href]:hover, .card a[href]:hover { text-decoration-thickness: 1px !important; }
+  /* Owner's request, 28 December 2026: red dots on these lists, like the Experience page */
+  #awards .plain-list, #scholarships .plain-list, #service .plain-list, #session-chairing .plain-list, #memberships .plain-list { list-style: disc; padding-left: 1.15rem; }
+  #awards .plain-list li, #scholarships .plain-list li, #service .plain-list li, #session-chairing .plain-list li, #memberships .plain-list li { padding-left: 0.15rem; }
+  .plain-list li::marker { color: var(--eucalypt); }
 </style>
 <script>
 /* Daily numbers (scholar.json, reviews.json). Read from this website first, because some phones and mobile
@@ -599,7 +603,7 @@
 </div>
 
 <footer class="site-foot">
-  <p>&copy; <span id="copy-year">2026</span> Deepak Subedi &nbsp;&middot;&nbsp; Last Updated <span id="last-updated" data-built="2026-12-27">27 December 2026</span></p>
+  <p>&copy; <span id="copy-year">2026</span> Deepak Subedi &nbsp;&middot;&nbsp; Last Updated <span id="last-updated" data-built="2026-12-28">28 December 2026</span></p>
 </footer>
 
 <script>
