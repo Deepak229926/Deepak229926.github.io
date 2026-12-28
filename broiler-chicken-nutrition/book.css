@@ -74,7 +74,7 @@ body{font:19px/1.65 "Book Serif",Georgia,"Times New Roman",serif}
 main{max-width:42rem;padding:4.5rem 1.25rem 5rem}
 main>p{margin:0;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:wrap;hanging-punctuation:last}
 main>p+p{text-indent:1.6em}
-main>figure+p,main>.tb+p,main>.ex+p,main>.eqn+p{text-indent:0}
+main>figure+p,main>.tb+p,main>.ex+p,main>.eqn+p{text-indent:0}.eqn .el{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}.eqn .el+.el{margin-top:.55rem}.eqn .en{flex:none;color:#5c5c5c}
 main>p.crumb{text-align:left;font-size:1.05rem;letter-spacing:.02em;margin-bottom:.5rem}
 h1,h2,h3{font-family:"Book Serif",Georgia,serif;font-weight:600;hyphens:manual;clear:both}h1{font-size:2.6rem;margin-bottom:3rem}
 main>h2{font-size:1.65rem;margin:3.6rem 0 1.1rem}main>h2 span{color:var(--ink);font-weight:400;margin-right:.35rem}h1+h2{margin-top:0!important}
@@ -82,7 +82,7 @@ main>h3{font-size:1.25rem;font-style:normal;margin:2.4rem 0 .7rem;color:var(--in
 a.x{white-space:nowrap;color:inherit;text-decoration:underline;text-decoration-color:#d9b3b0;text-underline-offset:.18em}a.x:hover{color:var(--deep)}
 figure,.tb,.ex,.eqn,.refs,.pn,header,footer,.glos{font-family:"Book Sans","Segoe UI",system-ui,sans-serif}
 figure{margin:2.4rem 0;clear:both}figure,figure *{font-family:Arial,"Arimo","Liberation Sans",Helvetica,sans-serif}figcaption{font-size:15px;margin-top:1rem}.tb{clear:both}.tcap{font-size:15px}.tb table{font-size:15px}.tb th,.tb td{padding:.45rem .8rem .45rem 0}.ex{clear:both;font-size:16.5px;line-height:1.65}.ex p{margin-bottom:.6rem}.ex h3{font-family:inherit}.eqn{font-size:16px;margin:1.8rem 0;clear:both}
-main>p.eqn{text-indent:0!important;text-align:left;hyphens:manual;margin:1.8rem 0}
+main>.eqn{text-align:left;hyphens:manual;margin:1.8rem 0}
 .mix td{font-variant-numeric:tabular-nums}.mix td:nth-child(2),.mix td:nth-child(3),.mix th:nth-child(2),.mix th:nth-child(3){text-align:left!important}
 figure.aa{float:right;clear:right;width:16.5rem;margin:.4rem 0 1rem 1.8rem;padding:.4rem .8rem .7rem;border:1px solid var(--rule);border-radius:4px}figure.aa svg{width:100%;height:auto}figure.aa figcaption{margin-top:.2rem;font-size:14px;line-height:1.45}
 figure.ill svg{max-width:none}@media(max-width:600px){figure.ill{margin-left:-.9rem;margin-right:-.9rem}figure.ill figcaption{padding:0 .9rem}}
