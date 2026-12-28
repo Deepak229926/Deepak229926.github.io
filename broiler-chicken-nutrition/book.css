@@ -95,3 +95,6 @@ main>p.rem{clear:both;margin:1.9rem 0 0;padding:.1rem 0 .1rem 1.1rem;border-left
 .ch p{margin:0}.ch h2 span{display:block}.ch h2 a{color:inherit;text-decoration:none}.ch li a{color:var(--ink)}.ch li a:hover{color:var(--red)}.ch{margin-top:3.2rem}.ch h2{font-size:1.5rem;margin:0 0 .5rem}.ch li{border:0}.ch li a{padding:.28rem 0}
 @media(max-width:600px){body{font-size:18px;line-height:1.6}main{padding:2.4rem 1.15rem 3.5rem}h1{font-size:2rem;margin-bottom:2rem}main>h2{font-size:1.45rem;margin-top:3rem}main>p{text-align:left}figure.aa{float:none;width:auto;max-width:19rem;margin:.6rem auto 1.4rem}.tb table{font-size:13.5px;hyphens:auto;-webkit-hyphens:auto}.tb th,.tb td{padding-right:.45rem}}
 @media print{main{max-width:none}main>p{orphans:3;widows:3}h2,h3{break-after:avoid}}
+
+.br i{border-radius:0 5px 5px 0;background:linear-gradient(180deg,#dccdc7,#b9a49b)}.br i.h,.pr i{background:linear-gradient(180deg,#cf5058,#96222a)}
+.stack{border-radius:9px;overflow:hidden}.stack>span{background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(0,0,0,.12))}
