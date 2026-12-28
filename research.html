@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -680,8 +680,8 @@
 <div class="phd-story">
           <p>Soybean meal is the main protein source in broiler chicken diets. Its amino acid profile closely matches the birds’ requirement, apart from methionine, and its amino acids are highly digestible, so most diets are built around it.</p>
           <p>This reliance has drawbacks. Most of the soybean meal used in Australia is imported, its price is rising, and soybean expansion contributes to deforestation in South America. Diets that depend on soybean meal to meet the requirement for the most limiting amino acids also supply other amino acids in excess. These surplus amino acids are not stored but deaminated, mainly in the liver; the ammonia released must be detoxified and excreted as uric acid, at a cost of energy and glycine. The extra nitrogen is lost to the litter and to the air as ammonia; as a result, litter quality declines and footpad lesions become more common. Undigested protein that reaches the hindgut can also support the growth of potential pathogens.</p>
-          <p>Soybean meal can be reduced in two ways. One is to reduce dietary crude protein with the addition of <span class="nw">non-bound</span> amino acids. The other is to replace it with locally grown protein sources such as field pea, faba bean and canola meal. Neither is straightforward. Moderate reductions in crude protein are feasible, but larger reductions usually impair feed conversion and increase fat deposition, even with <span class="nw">non-bound</span> amino acids added. The alternative ingredients bring antinutritional factors, more fibre and less digestible protein. Both approaches also change how protein, starch and fibre are digested along the gut. This could affect gut health and the microbiota in the jejunum, where most nutrients are absorbed, and in the caeca, where undigested material is fermented.</p>
-          <p>In my PhD, I test both strategies in feeding trials with broiler chickens, against conventional soybean meal based diets. For each diet, I follow growth performance, feed efficiency, nutrient digestibility, energy utilisation and carcass traits, along with what happens in the gut: how the microbial community shifts, what it ferments, and how the structure and function of the gut wall respond. Putting these together, I aim to explain why some diets maintain performance and others do not, and to understand how far soybean meal can be reduced, and by which strategy, without compromising performance or gut health.</p>
+          <p>Soybean meal can be reduced in two ways. One is to reduce dietary crude protein with the addition of <span class="nw">non-bound</span> amino acids. The other is to replace it with locally grown protein sources such as field pea, faba bean and canola meal. Neither is straightforward. Moderate reductions in crude protein are feasible, but larger reductions usually impair feed conversion and increase fat deposition, even with <span class="nw">non-bound</span> amino acids added. The alternative ingredients bring antinutritional factors, more fiber and less digestible protein. Both approaches also change how protein, starch and fiber are digested along the gut. This could affect gut health and the microbiota in the jejunum, where most nutrients are absorbed, and in the ceca, where undigested material is fermented.</p>
+          <p>In my PhD, I test both strategies in feeding trials with broiler chickens, against conventional soybean meal based diets. For each diet, I follow growth performance, feed efficiency, nutrient digestibility, energy utilization and carcass traits, along with what happens in the gut: how the microbial community shifts, what it ferments, and how the structure and function of the gut wall respond. Putting these together, I aim to explain why some diets maintain performance and others do not, and to understand how far soybean meal can be reduced, and by which strategy, without compromising performance or gut health.</p>
         </div>
         <div class="phd-pubs">
           <p class="phd-pub-h">Published From My PhD</p>
@@ -704,7 +704,7 @@
 </div>
 
 <footer class="site-foot">
-  <p>&copy; <span id="copy-year">2026</span> Deepak Subedi &nbsp;&middot;&nbsp; Last Updated <span id="last-updated" data-built="2026-12-28">28 December 2026</span></p>
+  <p>&copy; <span id="copy-year">2026</span> Deepak Subedi &nbsp;&middot;&nbsp; Last Updated <span id="last-updated" data-built="2026-12-28">December 28, 2026</span></p>
 </footer>
 
 <script>
@@ -727,7 +727,7 @@ markExternal(document);
   const show = d => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d.updated || "") || d.updated <= newest) return;
     newest = d.updated;
-    el.textContent = new Date(newest + "T12:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+    el.textContent = new Date(newest + "T12:00:00").toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
   };
   siteData("scholar.json", show);
   siteData("reviews.json", show);

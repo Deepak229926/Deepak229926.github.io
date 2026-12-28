@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -582,8 +582,8 @@
       <h2 id="chair-h">Session Chair</h2>
       <div>
         <ul class="plain-list">
-          <li>HDR Showcase, School of Life and Environmental Sciences, The University of Sydney<span class="yr">5 June 2026</span></li>
-          <li>HDR Showcase, School of Life and Environmental Sciences, The University of Sydney<span class="yr">14 November 2025</span></li>
+          <li>HDR Showcase, School of Life and Environmental Sciences, The University of Sydney<span class="yr">June 5, 2026</span></li>
+          <li>HDR Showcase, School of Life and Environmental Sciences, The University of Sydney<span class="yr">November 14, 2025</span></li>
         </ul>
       </div>
     </div>
@@ -608,7 +608,7 @@
 </div>
 
 <footer class="site-foot">
-  <p>&copy; <span id="copy-year">2026</span> Deepak Subedi &nbsp;&middot;&nbsp; Last Updated <span id="last-updated" data-built="2026-12-28">28 December 2026</span></p>
+  <p>&copy; <span id="copy-year">2026</span> Deepak Subedi &nbsp;&middot;&nbsp; Last Updated <span id="last-updated" data-built="2026-12-28">December 28, 2026</span></p>
 </footer>
 
 <script>
@@ -738,7 +738,7 @@ markExternal(document);
   const show = d => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d.updated || "") || d.updated <= newest) return;
     newest = d.updated;
-    el.textContent = new Date(newest + "T12:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+    el.textContent = new Date(newest + "T12:00:00").toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
   };
   siteData("scholar.json", show);
   siteData("reviews.json", show);
