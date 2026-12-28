@@ -472,6 +472,10 @@
   main a[href]:hover, .card a[href]:hover { text-decoration-thickness: 1px !important; }
   /* Logo tops level with the first line of text (owner's request, 28 December 2026) */
   .tl > li > .logo { margin-top: 7px; }
+  /* Red dots on the teaching lists, like the job duties (owner's request, 28 December 2026) */
+  #teaching .plain-list, #teaching-nepal .plain-list { list-style: disc; padding-left: 1.15rem; }
+  #teaching .plain-list li, #teaching-nepal .plain-list li { padding-left: 0.15rem; }
+  #teaching .plain-list li::marker, #teaching-nepal .plain-list li::marker { color: var(--eucalypt); }
 </style>
 <script>
 /* Daily numbers (scholar.json, reviews.json). Read from this website first, because some phones and mobile
