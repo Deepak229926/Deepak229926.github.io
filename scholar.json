@@ -1,8 +1,8 @@
 {
- "citations": 1747,
+ "citations": 1744,
  "h_index": 21,
  "i10_index": 37,
- "citations_recent": 1721,
+ "citations_recent": 1719,
  "h_index_recent": 21,
  "i10_index_recent": 36,
  "recent_since": 2021,
@@ -14,10 +14,10 @@
   "2023": 164,
   "2024": 184,
   "2025": 484,
-  "2026": 702
+  "2026": 700
  },
  "papers": {
-  "oNZyr7d5Mn4C": 431,
+  "oNZyr7d5Mn4C": 428,
   "1qzjygNMrQYC": 112,
   "VL0QpB8kHFEC": 105,
   "p2g8aNsByqUC": 91,
@@ -88,5 +88,5 @@
   "qUcmZB5y_30C": 0,
   "Zph67rFs4hoC": 0
  },
- "updated": "2026-12-29"
+ "updated": "2026-12-30"
 }
